@@ -18,7 +18,8 @@ De huurder gebruikt de applicatie niet zelf.
 | Onderdeel | Inhoud |
 | --- | --- |
 | Machineoverzicht | Naam, nummer, dagprijs en status vandaag: vrij, verhuurd of in keuring |
-| Afspraak maken | Machine, ophaaldag, terugbrengdag, bedrijfsnaam en telefoonnummer |
+| Terrein en planbord | De machines getekend in hun vak, en drie weken planning met balken per klant |
+| Afspraak maken | Machine, ophaaldag, terugbrengdag, bedrijfsnaam en telefoonnummer, met een kalender die bezette dagen toont |
 | Prijs vooraf | Het bedrag staat in beeld vóór het opslaan |
 | Bezet | Tonen welke klant de machine heeft en op welke dagen |
 | Afspraken bekijken | Alle afspraken terugvinden, ook afgezegde |
@@ -37,6 +38,10 @@ De opdracht vraagt een werkende eerste versie, geen compleet product. Loopt het 
 3. Machineoverzicht met status
 4. Afspraken bekijken, afzeggen en terugkomst
 5. Terreinlijst
+6. Kalender en planbord
+7. Getekend terrein en beweging
+
+De klant vroeg niet om de laatste twee. Ze maken de planning sneller te lezen, maar gaan nooit vóór een werkende regel.
 
 ## Buiten versie 1
 

@@ -3,12 +3,14 @@
 De hele interface bestaat uit generieke componenten. Een knop, veld of tabel wordt één keer gemaakt en overal hergebruikt. Een wijziging in uiterlijk of toegankelijkheid hoeft dan maar op één plek.
 
 ::: info Status
-Dit is het ontwerp. De componenten worden gebouwd in fase 5 van de [roadmap](../product/roadmap.md). Het uiterlijk volgt in fase 4.
+Dit is het ontwerp. De componenten worden gebouwd in fase 5 van de [roadmap](../product/roadmap.md). Het uiterlijk staat bij [Design](../design/index.md).
 :::
 
 ## De regel
 
 **Een pagina of feature bevat geen losse `<button>`, `<input>`, `<select>`, `<table>` of `<dialog>`, en geen eigen kleuren.** Die staan alleen in `resources/js/components/ui/`. Ontbreekt er iets, breid dan een generieke component uit of maak een nieuwe.
+
+De tekeningen van machines horen bij de feature `machines`, want die kennen de verhuur. Daar mogen wel vaste kleuren in staan.
 
 Pagina's en features mogen Tailwind wel gebruiken om onderdelen te plaatsen, zoals `grid`, `flex` en `gap`.
 
@@ -41,13 +43,15 @@ export function MachineStatusBadge({ status }: MachineStatusBadgeProps) {
 | --- | --- | --- |
 | `Button` | Een actie, met varianten en een bezig-staat | Opslaan, afzeggen |
 | `ButtonLink` | Een link die eruitziet als een knop | Nieuwe afspraak |
-| `PageHeader` | Titel met de belangrijkste actie | Elke pagina |
-| `Card` | Een afgebakend vlak | Formulier, prijs |
+| `PageHeader` | Gekleurde paginakop met titel | Afspraken, terreinlijst |
 | `FormField` | Label, uitleg, veld en fout als één geheel | Elk formulier |
 | `TextInput` | Tekst en telefoonnummer | Afspraak maken |
 | `SelectInput` | Keuze uit een lijst | Machine kiezen |
 | `DateInput` | Een dag kiezen, met het datumveld van de browser | Ophalen, terugbrengen |
 | `DataTable` | Rijen en kolommen met lege staat | Machines, afspraken |
+| `FilterTabs` | Snel filteren, met het aantal per keuze | Machines, afspraken |
+| `RangeCalendar` | Twee dagen kiezen en per dag tonen wat die betekent | Afspraak maken |
+| `TimelineBoard` | Rijen met balken over een aantal dagen | Planbord |
 | `StatusBadge` | Status met tekst en kleur | Machinestatus |
 | `Alert` | Melding op de pagina | Machine bezet, opgeslagen |
 | `Dialog` | Venster voor een korte taak of bevestiging | Afzeggen, terugkomst |

@@ -10,7 +10,7 @@ De documentatie staat naast de code, zodat één wijziging beide kan aanpassen. 
 | Gedrag voor de gebruiker | `docs/use-cases/` |
 | Structuur en grenzen | `docs/architecture/` |
 | Reden van een blijvende keuze | `docs/architecture/decisions/` |
-| Kleur, typografie en vorm | `DESIGN.md` in de hoofdmap (fase 4) |
+| Kleur, typografie en vorm | `DESIGN.md` in de hoofdmap. De site toont hetzelfde bestand |
 | Regels voor het schrijven van code | `docs/development/` |
 
 ## Regels

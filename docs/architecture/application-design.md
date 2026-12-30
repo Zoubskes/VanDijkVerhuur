@@ -21,6 +21,8 @@ Dit is het ontwerp. De code volgt vanaf fase 5 van de [roadmap](../product/roadm
 
 Alle routes geven een Inertia-pagina of een redirect. Alleen `/afspraken/prijs` geeft JSON, omdat Henk op het formulier blijft.
 
+De eerste week van het planbord staat in de URL als `/?vanaf=2027-01-04`. Het formulier gebruikt `/afspraken/nieuw?machine=5&vanaf=2027-01-04`. Kiest Henk een andere machine of bladert hij in de kalender, dan haalt Inertia alleen de prop `calendarDays` opnieuw op. De invoer blijft staan en er is geen extra JSON-route nodig.
+
 ## Regelclasses
 
 Elke bedrijfsregel heeft één class. Geen van deze classes gebruikt de database.
@@ -94,6 +96,7 @@ sequenceDiagram
 
 - Het formulier vraagt pas een prijs als machine en beide dagen zijn ingevuld, via `useHttp` van Inertia.
 - Een nieuwe keuze annuleert het vorige verzoek. Het antwoord bevat machine en dagen, en het scherm toont het alleen als die nog kloppen. Zo staat er nooit een oud bedrag bij nieuwe dagen.
+- Het antwoord bevat per dag de betekenis: betaald, terug, keuring, dicht of bezet. React kleurt alleen en kent de regels niet.
 - Een bezette machine is hier een gewoon antwoord en geen fout.
 - Bedrijfsnaam en telefoonnummer gaan niet mee, zodat ze niet in een URL of serverlog komen.
 
@@ -170,7 +173,8 @@ Elke pagina heeft een eigen leesquery die alleen de nodige velden teruggeeft.
 
 | Pagina | Query | Bijzonderheid |
 | --- | --- | --- |
-| Machines | `GetMachineOverviewQuery` | Twee databasequery's, ongeacht het aantal machines: de machines en hun lopende afspraken |
+| Terrein en planbord | `GetMachineOverviewQuery` | Twee databasequery's, ongeacht het aantal machines: de machines, en hun afspraken die nu lopen of in de drie weken vallen |
+| Kalender in het formulier | `GetMachineOccupancyQuery` | Bezette periodes van één machine in vier weken. De service maakt er 28 dagen met een betekenis van |
 | Machinekeuze in het formulier | `GetMachineOptionsQuery` | Alleen id, naam, nummer en dagprijs |
 | Afspraken | `GetReservationsQuery` | 25 per pagina. Bepaalt de stand in SQL |
 | Terreinlijst | `GetYardListQuery` | Geeft bij ophalen mee of de machine nog weg is of in keuring staat |
@@ -193,10 +197,10 @@ De vertaling staat op één plek, in `bootstrap/app.php`. Services weten niets v
 
 | Pagina | Feature-componenten | Generieke componenten |
 | --- | --- | --- |
-| `machines/index` | `MachineTable`, `MachineStatusBadge` | `PageHeader`, `DataTable`, `TextInput`, `SelectInput`, `StatusBadge`, `ButtonLink`, `EmptyState` |
-| `reservations/create` | `ReservationForm`, `ReservationQuote` | `PageHeader`, `Card`, `FormField`, `TextInput`, `SelectInput`, `DateInput`, `Alert`, `Button` |
-| `reservations/index` | `ReservationTable`, `ReservationStateBadge`, `CancelReservationDialog`, `RegisterReturnDialog` | `PageHeader`, `DataTable`, `Pagination`, `Dialog`, `FormField`, `DateInput`, `Alert`, `Button` |
-| `yard/index` | `YardSection` | `PageHeader`, `DataTable`, `StatusBadge`, `EmptyState` |
+| `machines/index` | `YardScene`, `PlanningBoard`, `MachineDrawing`, `MachineStatusBadge`, `ReservationDialog` | `TimelineBoard`, `FilterTabs`, `FormField`, `TextInput`, `StatusBadge`, `ButtonLink`, `EmptyState`, `Dialog`, `Alert` |
+| `reservations/create` | `ReservationForm`, `ReservationStage`, `MachineDrawing` | `RangeCalendar`, `FormField`, `TextInput`, `SelectInput`, `DateInput`, `Button`, `ButtonLink` |
+| `reservations/index` | `ReservationTable`, `MachineDrawing`, `ReservationStateBadge`, `CancelReservationDialog`, `RegisterReturnDialog` | `PageHeader`, `DataTable`, `FilterTabs`, `TextInput`, `StatusBadge`, `EmptyState`, `Pagination`, `Dialog`, `FormField`, `DateInput`, `Alert`, `Button` |
+| `yard/index` | `YardSection`, `MachineDrawing` | `PageHeader`, `Alert`, `StatusBadge`, `EmptyState` |
 
 ## Past elke use case?
 
