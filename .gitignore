@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+.idea/
+.env
+.env.*
+!.env.example
+node_modules/
+.claude/settings.local.json
+
+# The assignment belongs to the client that issued it.
+/Opdracht.pdf
