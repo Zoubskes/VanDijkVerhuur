@@ -4,7 +4,7 @@ Verhuurplanning voor bouwmaterieel. Vervangt de planning in Excel en voorkomt da
 
 **Stack:** Laravel, Inertia, React, TypeScript, Tailwind en PostgreSQL.
 
-**Status:** het Laravel-fundament en de generieke componenten staan. De schermen van de verhuur volgen. Zie de [roadmap](docs/product/roadmap.md).
+**Status:** alle use cases van versie 1 zijn gebouwd. De demo volgt. Zie de [roadmap](docs/product/roadmap.md).
 
 ## Starten
 
@@ -20,7 +20,7 @@ npm ci
 php artisan dev
 ```
 
-Open daarna <http://127.0.0.1:8020/>. De volgende keer zijn `docker compose up -d --wait` en `php artisan dev` genoeg. `composer run dev` doet hetzelfde als `php artisan dev`.
+Open daarna <http://127.0.0.1:8020/>. `--seed` vult de database met verzonnen machines en afspraken rond vandaag. De volgende keer zijn `docker compose up -d --wait` en `php artisan dev` genoeg. `composer run dev` doet hetzelfde als `php artisan dev`.
 
 Alle generieke componenten staan lokaal op <http://127.0.0.1:8020/componenten>.
 

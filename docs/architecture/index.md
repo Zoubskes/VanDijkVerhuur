@@ -4,10 +4,6 @@ De planning is één Laravel-applicatie. Laravel bepaalt routes, regels en gegev
 
 De tabellen staan in het [datamodel](./data-model.md), de classes per use case in [Classes en flows](./application-design.md).
 
-::: info Status
-Dit is het ontwerp. De code volgt vanaf fase 5 van de [roadmap](../product/roadmap.md).
-:::
-
 ## Systeemcontext
 
 ```mermaid
@@ -47,12 +43,14 @@ app/
 ├── Exceptions/            Benoemde weigeringen, zoals een bezette machine
 ├── Http/
 │   ├── Controllers/<Onderwerp>/
+│   ├── Messages/          Nederlandse meldingen na een actie
 │   └── Requests/<Onderwerp>/
 ├── Models/
 ├── Queries/<Onderwerp>/
 ├── Repositories/<Onderwerp>/
 ├── Services/<Onderwerp>/  Services en hun regelclasses
-└── Support/               Werkdagen
+├── Rules/                 Validatie die een regelclass gebruikt
+└── Support/               Werkdagen en dagen zonder tijd
 resources/js/
 ├── components/ui/         Generieke componenten
 ├── features/<onderwerp>/  Componenten die de verhuur kennen

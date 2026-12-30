@@ -2,10 +2,6 @@
 
 Deze pagina laat zien welke classes elke use case uitvoeren. De lagen staan in [Systeem en lagen](./index.md), de tabellen in het [datamodel](./data-model.md).
 
-::: info Status
-Dit is het ontwerp. De code volgt vanaf fase 5 van de [roadmap](../product/roadmap.md).
-:::
-
 ## Routes
 
 | Methode en pad | Controller | Service |
@@ -21,7 +17,7 @@ Dit is het ontwerp. De code volgt vanaf fase 5 van de [roadmap](../product/roadm
 
 Alle routes geven een Inertia-pagina of een redirect. Alleen `/afspraken/prijs` geeft JSON, omdat Henk op het formulier blijft.
 
-De eerste week van het planbord staat in de URL als `/?vanaf=2027-01-04`. Het formulier gebruikt `/afspraken/nieuw?machine=5&vanaf=2027-01-04`. Kiest Henk een andere machine of bladert hij in de kalender, dan haalt Inertia alleen de prop `calendarDays` opnieuw op. De invoer blijft staan en er is geen extra JSON-route nodig.
+De eerste week van het planbord staat in de URL als `/?vanaf=2027-01-04`. Het formulier gebruikt `/afspraken/nieuw?machine=5&vanaf=2027-01-04`. Kiest Henk een andere machine of bladert hij in de kalender, dan haalt Inertia alleen de prop `calendar` opnieuw op. De invoer blijft staan en er is geen extra JSON-route nodig.
 
 ## Regelclasses
 
@@ -29,7 +25,7 @@ Elke bedrijfsregel heeft één class. Geen van deze classes gebruikt de database
 
 | Class | Beantwoordt | Gebruikt door |
 | --- | --- | --- |
-| `Workdays` | Is dit een werkdag? Wat is de volgende? Hoeveel liggen er tussen? | Alles met datums |
+| `Workdays` | Is dit een werkdag? Wat is de volgende? Welke liggen er tussen? | Alles met datums |
 | `RentalPriceCalculator` | Hoeveel dagen betaalt de klant en wat kost dat? | Prijsvoorbeeld en opslaan |
 | `MachineStatusResolver` | Is de machine vrij, verhuurd of in keuring? | Machineoverzicht |
 | `ReservationActions` | Mag deze afspraak worden afgezegd of afgevinkt? | Knoppen tonen én de actie controleren |
@@ -54,18 +50,19 @@ classDiagram
     }
     class RentalPriceCalculator {
         +calculate(rate, pickup, return) RentalPriceData
+        +paidDays(pickup, return) list
     }
     class Workdays {
         +isWorkday(day) bool
         +next(day) CarbonImmutable
-        +countBetween(from, until) int
+        +between(from, until) list
     }
     class FindConflictingReservationQuery {
-        +find(machineId, period, today) ConflictData?
+        +find(machineId, pickup, blockedUntil, today) ReservationData?
     }
     class ReservationRepository {
         +lockMachine(machineId) MachineData
-        +create(data) ReservationData
+        +create(data, blockedUntil, price, today) ReservationData
     }
     ReservationController --> ReservationService
     ReservationQuoteController --> ReservationService
@@ -140,20 +137,20 @@ classDiagram
         +__invoke(request, id) RedirectResponse
     }
     class ReservationService {
-        +cancel(id) void
-        +registerReturn(id, returnedOn) AffectedReservationData?
+        +cancel(id) ReservationData
+        +registerReturn(id, returnedOn) RegisteredReturnData
     }
     class ReservationActions {
         +canCancel(reservation, today) bool
         +canRegisterReturn(reservation, today) bool
     }
     class ReservationRepository {
-        +lockReservation(id) ReservationData
+        +lockReservation(id, today) ReservationData
         +markCancelled(id, at) void
         +markReturned(id, returnedOn, blockedUntil) void
     }
     class FindAffectedReservationQuery {
-        +find(machineId, blockedUntil) AffectedReservationData?
+        +find(returned, blockedUntil, today) ReservationData?
     }
     ReservationCancellationController --> ReservationService
     ReservationReturnController --> ReservationService
@@ -173,13 +170,15 @@ Elke pagina heeft een eigen leesquery die alleen de nodige velden teruggeeft.
 
 | Pagina | Query | Bijzonderheid |
 | --- | --- | --- |
-| Terrein en planbord | `GetMachineOverviewQuery` | Twee databasequery's, ongeacht het aantal machines: de machines, en hun afspraken die nu lopen of in de drie weken vallen |
+| Terrein en planbord | `GetMachineOptionsQuery`, `GetMachineReservationsQuery`, `GetYardListQuery` | Drie databasequery's, ongeacht het aantal machines: de machines, hun afspraken die nu lopen of in de drie weken vallen, en wat er vandaag weggaat en terugkomt |
 | Kalender in het formulier | `GetMachineOccupancyQuery` | Bezette periodes van één machine in vier weken. De service maakt er 28 dagen met een betekenis van |
-| Machinekeuze in het formulier | `GetMachineOptionsQuery` | Alleen id, naam, nummer en dagprijs |
+| Machinekeuze in het formulier | `GetMachineOptionsQuery` | Alleen id, naam, nummer, soort en dagprijs |
 | Afspraken | `GetReservationsQuery` | 25 per pagina. Bepaalt de stand in SQL |
-| Terreinlijst | `GetYardListQuery` | Geeft bij ophalen mee of de machine nog weg is of in keuring staat |
+| Terreinlijst | `GetYardListQuery`, `GetBlockedPickupsQuery` | De tweede zoekt machines die weg moeten, maar nog weg zijn of in keuring staan |
 
 **Status in PHP, stand in SQL.** Er zijn ongeveer veertig machines, dus de status berekenen en filteren we in PHP. Afspraken groeien elke dag en hebben pagina's. Filteren op stand moet daarom in de database. Per begrip is er één plek met de regel.
+
+**Eén projectie voor afspraken.** Elke query over afspraken begint bij `ReservationProjection`. Daar staat in SQL welke stand een afspraak heeft en tot wanneer hij de machine bezet houdt. Zo gebruiken de botsingscontrole, het planbord en de lijst altijd dezelfde regel.
 
 ## Fouten naar het scherm
 
@@ -189,18 +188,20 @@ Elke pagina heeft een eigen leesquery die alleen de nodige velden teruggeeft.
 | `MachineUnavailableException` | Melding bij de machine, met klant en dagen |
 | `ReservationNotCancellableException` | Melding boven de lijst, met de reden |
 | `ReturnNotAllowedException` | Melding in het venster, met de reden |
-| `ReservationNotFoundException` | 404-pagina met een link naar de afspraken |
+| Afspraak of machine bestaat niet | 404-pagina met een link naar de afspraken |
 
-De vertaling staat op één plek, in `bootstrap/app.php`. Services weten niets van HTTP.
+De vertaling staat op één plek, in `bootstrap/app.php`. De Nederlandse zinnen staan in `ReservationMessages`. Services weten niets van HTTP of schermtekst.
+
+Een melding na een actie gaat mee als flash data van Inertia. Die verschijnt één keer en komt niet terug als iemand op "vorige" klikt.
 
 ## Pagina's en componenten
 
 | Pagina | Feature-componenten | Generieke componenten |
 | --- | --- | --- |
-| `machines/index` | `YardScene`, `PlanningBoard`, `MachineDrawing`, `MachineStatusBadge`, `ReservationDialog` | `TimelineBoard`, `FilterTabs`, `FormField`, `TextInput`, `StatusBadge`, `ButtonLink`, `EmptyState`, `Dialog`, `Alert` |
-| `reservations/create` | `ReservationForm`, `ReservationStage`, `MachineDrawing` | `RangeCalendar`, `FormField`, `TextInput`, `SelectInput`, `DateInput`, `Button`, `ButtonLink` |
-| `reservations/index` | `ReservationTable`, `MachineDrawing`, `ReservationStateBadge`, `CancelReservationDialog`, `RegisterReturnDialog` | `PageHeader`, `DataTable`, `FilterTabs`, `TextInput`, `StatusBadge`, `EmptyState`, `Pagination`, `Dialog`, `FormField`, `DateInput`, `Alert`, `Button` |
-| `yard/index` | `YardSection`, `MachineDrawing` | `PageHeader`, `Alert`, `StatusBadge`, `EmptyState` |
+| `machines/index` | `YardScene`, `PlanningBoard`, `MachineDrawing`, `MachineStatusBadge`, `ReservationDialog` | `TimelineBoard`, `FilterTabs`, `SearchField`, `DescriptionList`, `StatusBadge`, `ButtonLink`, `EmptyState`, `Dialog`, `Alert` |
+| `reservations/create` | `ReservationForm`, `ReservationStage`, `MachineDrawing` | `RangeCalendar`, `DescriptionList`, `FormField`, `TextInput`, `SelectInput`, `DateInput`, `Button`, `ButtonLink` |
+| `reservations/index` | `ReservationTable`, `MachineDrawing`, `ReservationStateBadge`, `CancelReservationDialog`, `RegisterReturnDialog` | `PageHeader`, `DataTable`, `FilterTabs`, `SearchField`, `DescriptionList`, `StatusBadge`, `EmptyState`, `Pagination`, `Dialog`, `FormField`, `DateInput`, `Alert`, `Button` |
+| `yard/index` | `YardSection`, `MachineDrawing` | `Alert`, `StatusBadge`, `EmptyState` |
 
 ## Past elke use case?
 

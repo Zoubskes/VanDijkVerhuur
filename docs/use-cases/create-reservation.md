@@ -53,18 +53,18 @@ Henk past de dagen of de machine aan. De rest van de invoer blijft staan.
 
 ## Acceptatiecriteria
 
-- [ ] Een geldige afspraak wordt opgeslagen met klant, dagen, keuringsdag, dagprijs en totaal.
-- [ ] De kalender toont elke bezette dag van de gekozen machine, inclusief de keuring.
-- [ ] Dagen kiezen werkt met de kalender en met de datumvelden, en ze blijven gelijk.
-- [ ] De prijs staat in beeld vóór het opslaan en is gelijk aan het opgeslagen totaal.
-- [ ] 90 euro per dag kost van maandag tot donderdag 270 euro.
-- [ ] Zaterdag en zondag tellen niet mee in de prijs.
-- [ ] Ophalen op de keuringsdag van een andere afspraak wordt geweigerd.
-- [ ] Ophalen op de werkdag na de keuringsdag wordt toegestaan.
-- [ ] Een afspraak waarvan de keuring op de ophaaldag van een volgende valt, wordt geweigerd.
-- [ ] Bij een bezette machine toont de melding bedrijfsnaam en dagen.
-- [ ] Een machine die te laat is, kan niet worden vastgelegd tot en met de eerstvolgende werkdag na vandaag.
-- [ ] Twee gelijktijdige aanvragen voor dezelfde dagen leveren één afspraak op.
-- [ ] De database weigert een overlap, ook als de controle in de applicatie wordt overgeslagen.
-- [ ] Elk leeg verplicht veld en elke weekenddag geeft een fout bij het veld en geen afspraak.
-- [ ] Een hogere dagprijs verandert een bestaande afspraak niet.
+- [x] Een geldige afspraak wordt opgeslagen met klant, dagen, keuringsdag, dagprijs en totaal.
+- [x] De kalender toont elke bezette dag van de gekozen machine, inclusief de keuring.
+- [x] Dagen kiezen werkt met de kalender en met de datumvelden, en ze blijven gelijk.
+- [x] De prijs staat in beeld vóór het opslaan en is gelijk aan het opgeslagen totaal.
+- [x] 90 euro per dag kost van maandag tot donderdag 270 euro.
+- [x] Zaterdag en zondag tellen niet mee in de prijs.
+- [x] Ophalen op de keuringsdag van een andere afspraak wordt geweigerd.
+- [x] Ophalen op de werkdag na de keuringsdag wordt toegestaan.
+- [x] Een afspraak waarvan de keuring op de ophaaldag van een volgende valt, wordt geweigerd.
+- [x] Bij een bezette machine toont de melding bedrijfsnaam en dagen.
+- [x] Een machine die te laat is, kan niet worden vastgelegd tot en met de eerstvolgende werkdag na vandaag.
+- [x] Twee gelijktijdige aanvragen voor dezelfde dagen leveren één afspraak op.
+- [x] De database weigert een overlap, ook als de controle in de applicatie wordt overgeslagen.
+- [x] Elk leeg verplicht veld en elke weekenddag geeft een fout bij het veld en geen afspraak.
+- [x] Een hogere dagprijs verandert een bestaande afspraak niet.

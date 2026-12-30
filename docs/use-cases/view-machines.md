@@ -51,14 +51,14 @@ Afgezegde afspraken staan er niet op.
 
 ## Acceptatiecriteria
 
-- [ ] Elke machine toont naam, nummer, dagprijs en precies één status.
-- [ ] Een machine met een lopende afspraak is verhuurd, met klant en terugbrengdag.
-- [ ] Een machine die vandaag terugkwam, is in keuring.
-- [ ] Een machine is op zijn keuringsdag in keuring en de dag erna vrij.
-- [ ] Een machine die te laat is, blijft verhuurd en is herkenbaar als te laat.
-- [ ] Een afgezegde of toekomstige afspraak verandert de status van vandaag niet.
-- [ ] Het planbord toont elke niet-afgezegde afspraak die in de drie weken valt, ook als die eerder begon.
-- [ ] Een klik op een lege werkdag opent het formulier met die machine en ophaaldag.
-- [ ] Zoeken vindt een machine op een deel van de naam of het nummer.
-- [ ] Zoekterm, filter en week blijven staan na verversen.
-- [ ] Het aantal databasequery's groeit niet mee met het aantal machines of afspraken.
+- [x] Elke machine toont naam, nummer, dagprijs en precies één status.
+- [x] Een machine met een lopende afspraak is verhuurd, met klant en terugbrengdag.
+- [x] Een machine die vandaag terugkwam, is in keuring.
+- [x] Een machine is op zijn keuringsdag in keuring en de dag erna vrij.
+- [x] Een machine die te laat is, blijft verhuurd en is herkenbaar als te laat.
+- [x] Een afgezegde of toekomstige afspraak verandert de status van vandaag niet.
+- [x] Het planbord toont elke niet-afgezegde afspraak die in de drie weken valt, ook als die eerder begon.
+- [x] Een klik op een lege werkdag opent het formulier met die machine en ophaaldag.
+- [x] Zoeken vindt een machine op een deel van de naam of het nummer.
+- [x] Zoekterm, filter en week blijven staan na verversen.
+- [x] Het aantal databasequery's groeit niet mee met het aantal machines of afspraken.

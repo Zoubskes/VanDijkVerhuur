@@ -37,10 +37,10 @@ Afgesproken terugbrengdag is woensdag 6 januari 2027.
 
 ## Acceptatiecriteria
 
-- [ ] De echte dag staat naast de afgesproken dag. Beide blijven zichtbaar.
-- [ ] De keuringsdag is de eerste werkdag na de echte dag.
-- [ ] Na een vroege terugkomst is de machine eerder te verhuren.
-- [ ] Een late terugkomst wordt opgeslagen, ook als de volgende afspraak al is begonnen.
-- [ ] Raakt de keuring de volgende afspraak, dan toont de waarschuwing klant, telefoonnummer en ophaaldag.
-- [ ] Het afgesproken bedrag verandert niet.
-- [ ] Elke ongeldige dag geeft een fout en verandert niets.
+- [x] De echte dag staat naast de afgesproken dag. Beide blijven zichtbaar.
+- [x] De keuringsdag is de eerste werkdag na de echte dag.
+- [x] Na een vroege terugkomst is de machine eerder te verhuren.
+- [x] Een late terugkomst wordt opgeslagen, ook als de volgende afspraak al is begonnen.
+- [x] Raakt de keuring de volgende afspraak, dan toont de waarschuwing klant, telefoonnummer en ophaaldag.
+- [x] Het afgesproken bedrag verandert niet.
+- [x] Elke ongeldige dag geeft een fout en verandert niets.

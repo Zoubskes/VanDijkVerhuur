@@ -46,8 +46,8 @@ De stand volgt uit de gegevens en wordt niet opgeslagen. De eerste regel die klo
 
 ## Acceptatiecriteria
 
-- [ ] Elke afspraak toont machine, klant, dagen, totaal en precies één stand.
-- [ ] Een afgezegde afspraak staat in de lijst, met alle oorspronkelijke gegevens.
-- [ ] Zoeken vindt een afspraak op een deel van de bedrijfsnaam of het telefoonnummer.
-- [ ] Een afspraak toont alleen de acties die zijn toegestaan.
-- [ ] Zoekterm, filter en pagina blijven staan na verversen.
+- [x] Elke afspraak toont machine, klant, dagen, totaal en precies één stand.
+- [x] Een afgezegde afspraak staat in de lijst, met alle oorspronkelijke gegevens.
+- [x] Zoeken vindt een afspraak op een deel van de bedrijfsnaam of het telefoonnummer.
+- [x] Een afspraak toont alleen de acties die zijn toegestaan.
+- [x] Zoekterm, filter en pagina blijven staan na verversen.

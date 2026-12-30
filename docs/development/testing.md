@@ -2,10 +2,6 @@
 
 We testen gedrag op de laag die het bepaalt. Een test hoort te falen wanneer het gedrag breekt, en niet wanneer alleen de implementatie verandert.
 
-::: info Status
-Het fundament is getest. De verplichte gevallen hieronder volgen per feature in fase 6 van de [roadmap](../product/roadmap.md).
-:::
-
 ## Soorten tests
 
 | Soort | Bewijst | Gereedschap |
@@ -15,7 +11,7 @@ Het fundament is getest. De verplichte gevallen hieronder volgen per feature in 
 | Feature | Een route van verzoek tot response en opslag | PHPUnit met Inertia-assertions |
 | Types | Props en componenten passen bij elkaar | TypeScript en Larastan |
 
-PHPUnit zit al in de starterkit. Geautomatiseerde component- en browsertests vallen buiten versie 1. Het scherm controleren we met de hand, ook met het toetsenbord.
+PHPUnit zit al in de starterkit. Geautomatiseerde component- en browsertests vallen buiten versie 1. Het scherm controleren we met de hand, ook met het toetsenbord en op 360 px breed.
 
 ## Verplichte gevallen
 

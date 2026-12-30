@@ -10,7 +10,7 @@ Start de applicatie en open `/componenten` om ze te bekijken. Die pagina bestaat
 
 **Een pagina of feature bevat geen losse `<button>`, `<input>`, `<select>`, `<table>` of `<dialog>`, en geen eigen kleuren.** Die staan alleen in `resources/js/components/ui/`. Ontbreekt er iets, breid dan een generieke component uit of maak een nieuwe.
 
-De tekeningen van machines horen bij de feature `machines`, want die kennen de verhuur. Daar mogen wel vaste kleuren in staan.
+De tekeningen van machines horen bij de feature `machines`, want die kennen de verhuur. Daar mogen wel vaste kleuren in staan. De grote vlakken eromheen, zoals het terrein en de delen van de terreinlijst, gebruiken alleen de kleurtokens uit het [design](../design/index.md).
 
 Pagina's en features mogen Tailwind wel gebruiken om onderdelen te plaatsen, zoals `grid`, `flex` en `gap`.
 
@@ -44,12 +44,14 @@ export function MachineStatusBadge({ status }: MachineStatusBadgeProps) {
 | `NavigationBar` | Merknaam, hoofdmenu en belangrijkste actie | `AppLayout` |
 | `Button` | Een actie, met varianten en een bezig-staat | Opslaan, afzeggen |
 | `ButtonLink` | Een link die eruitziet als een knop | Nieuwe afspraak |
-| `PageHeader` | Gekleurde paginakop met titel | Afspraken, terreinlijst |
+| `PageHeader` | Gekleurde paginakop met titel | Afspraken, foutpagina |
 | `FormField` | Label, uitleg, veld en fout als één geheel | Elk formulier |
 | `TextInput` | Tekst en telefoonnummer | Afspraak maken |
+| `SearchField` | Zoeken op de server zodra iemand even stopt met typen | Machines, afspraken |
 | `SelectInput` | Keuze uit een lijst | Machine kiezen |
 | `DateInput` | Een dag kiezen, met het datumveld van de browser | Ophalen, terugbrengen |
 | `DataTable` | Rijen en kolommen met lege staat | Machines, afspraken |
+| `DescriptionList` | Een paar gegevens over één ding | Venster van een afspraak, prijs |
 | `FilterTabs` | Snel filteren met links, zodat het filter in de URL staat. Met het aantal per keuze | Machines, afspraken |
 | `RangeCalendar` | Twee dagen kiezen en per dag tonen wat die betekent | Afspraak maken |
 | `TimelineBoard` | Rijen met balken over een aantal dagen | Planbord |
