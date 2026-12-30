@@ -3,13 +3,50 @@ import { useState, type ReactNode } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { ButtonLink } from '@/components/ui/button-link';
+import { DataTable, type Column } from '@/components/ui/data-table';
 import { DateInput } from '@/components/ui/date-input';
+import { Dialog } from '@/components/ui/dialog';
+import { EmptyState } from '@/components/ui/empty-state';
+import { FilterTabs } from '@/components/ui/filter-tabs';
 import { FormField } from '@/components/ui/form-field';
 import { NavigationBar } from '@/components/ui/navigation-bar';
 import { PageHeader } from '@/components/ui/page-header';
+import { Pagination } from '@/components/ui/pagination';
 import { SelectInput } from '@/components/ui/select-input';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { TextInput } from '@/components/ui/text-input';
+
+type ExampleRow = {
+    id: number;
+    name: string;
+    amount: string;
+    isOld: boolean;
+};
+
+const exampleRows: ExampleRow[] = [
+    { id: 1, name: 'Eerste rij', amount: '€ 120', isOld: false },
+    { id: 2, name: 'Tweede rij', amount: '€ 85', isOld: false },
+    { id: 3, name: 'Vervallen rij', amount: '€ 40', isOld: true },
+];
+
+const exampleColumns: Column<ExampleRow>[] = [
+    { key: 'name', header: 'Naam', render: (row) => row.name },
+    {
+        key: 'state',
+        header: 'Stand',
+        render: (row) => (
+            <StatusBadge tone={row.isOld ? 'neutral' : 'success'}>
+                {row.isOld ? 'Vervallen' : 'Actief'}
+            </StatusBadge>
+        ),
+    },
+    {
+        key: 'amount',
+        header: 'Bedrag',
+        align: 'end',
+        render: (row) => row.amount,
+    },
+];
 
 type ExampleProps = {
     name: string;
@@ -34,6 +71,8 @@ export default function ComponentCatalogue() {
     const [choice, setChoice] = useState('');
     const [day, setDay] = useState('2027-01-04');
     const [isBusy, setIsBusy] = useState(false);
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [isConfirmed, setIsConfirmed] = useState(false);
 
     return (
         <>
@@ -128,6 +167,94 @@ export default function ComponentCatalogue() {
                     <Alert tone="danger" title="Niet gelukt">
                         Waarom niet, en hoe je verder kunt.
                     </Alert>
+                </Example>
+                <Example name="DataTable">
+                    <DataTable
+                        caption="Voorbeeldrijen"
+                        columns={exampleColumns}
+                        rows={exampleRows}
+                        getRowKey={(row) => row.id}
+                        isRowMuted={(row) => row.isOld}
+                        emptyState={null}
+                    />
+                    <Pagination
+                        label="Voorbeeldpagina's"
+                        summary="Pagina 1 van 3"
+                        previous={{ label: 'Vorige', href: null }}
+                        next={{ label: 'Volgende', href: '?pagina=2' }}
+                    />
+                </Example>
+                <Example name="EmptyState">
+                    <DataTable
+                        caption="Lege lijst"
+                        columns={exampleColumns}
+                        rows={[]}
+                        getRowKey={(row) => row.id}
+                        emptyState={
+                            <EmptyState
+                                title="Niets gevonden"
+                                action={
+                                    <ButtonLink href="?">
+                                        Alles tonen
+                                    </ButtonLink>
+                                }
+                            >
+                                Er past niets bij deze zoekterm.
+                            </EmptyState>
+                        }
+                    />
+                </Example>
+                <Example name="FilterTabs">
+                    <FilterTabs
+                        label="Voorbeeldfilter"
+                        options={[
+                            {
+                                label: 'Alle',
+                                count: 12,
+                                href: '?',
+                                isCurrent: true,
+                            },
+                            {
+                                label: 'Eerste',
+                                count: 8,
+                                href: '?filter=eerste',
+                                isCurrent: false,
+                            },
+                            {
+                                label: 'Tweede',
+                                count: 4,
+                                href: '?filter=tweede',
+                                isCurrent: false,
+                            },
+                        ]}
+                    />
+                </Example>
+                <Example name="Dialog">
+                    <div>
+                        <Button onClick={() => setIsDialogOpen(true)}>
+                            Open venster
+                        </Button>
+                    </div>
+                    {isConfirmed && <Alert tone="success" title="Bevestigd" />}
+                    <Dialog
+                        isOpen={isDialogOpen}
+                        onClose={() => setIsDialogOpen(false)}
+                        title="Weet je het zeker?"
+                        closeLabel="Sluiten"
+                        onSubmit={() => {
+                            setIsConfirmed(true);
+                            setIsDialogOpen(false);
+                        }}
+                        actions={
+                            <Button variant="danger" type="submit">
+                                Definitief
+                            </Button>
+                        }
+                    >
+                        <p>
+                            Vertel wat er gebeurt en of het terug te draaien is.
+                        </p>
+                    </Dialog>
                 </Example>
                 <div className="lg:col-span-2">
                     <Example name="NavigationBar">

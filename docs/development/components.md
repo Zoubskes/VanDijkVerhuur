@@ -49,15 +49,15 @@ export function MachineStatusBadge({ status }: MachineStatusBadgeProps) {
 | `TextInput` | Tekst en telefoonnummer | Afspraak maken | Af |
 | `SelectInput` | Keuze uit een lijst | Machine kiezen | Af |
 | `DateInput` | Een dag kiezen, met het datumveld van de browser | Ophalen, terugbrengen | Af |
-| `DataTable` | Rijen en kolommen met lege staat | Machines, afspraken | Volgt |
-| `FilterTabs` | Snel filteren, met het aantal per keuze | Machines, afspraken | Volgt |
+| `DataTable` | Rijen en kolommen met lege staat | Machines, afspraken | Af |
+| `FilterTabs` | Snel filteren met links, zodat het filter in de URL staat. Met het aantal per keuze | Machines, afspraken | Af |
 | `RangeCalendar` | Twee dagen kiezen en per dag tonen wat die betekent | Afspraak maken | Volgt |
 | `TimelineBoard` | Rijen met balken over een aantal dagen | Planbord | Volgt |
 | `StatusBadge` | Status met tekst en kleur | Machinestatus | Af |
 | `Alert` | Melding op de pagina | Machine bezet, opgeslagen | Af |
-| `Dialog` | Venster voor een korte taak of bevestiging | Afzeggen, terugkomst | Volgt |
-| `Pagination` | Bladeren door een lange lijst | Afspraken | Volgt |
-| `EmptyState` | Uitleg als er niets is | Lege terreinlijst | Volgt |
+| `Dialog` | Venster voor een korte taak of bevestiging | Afzeggen, terugkomst | Af |
+| `Pagination` | Bladeren door een lange lijst | Afspraken | Af |
+| `EmptyState` | Uitleg als er niets is | Lege terreinlijst | Af |
 
 We bouwen alleen wat een scherm nodig heeft.
 
@@ -89,6 +89,7 @@ type DataTableProps<Row> = {
     rows: Row[];
     getRowKey: (row: Row) => string | number;
     emptyState: ReactNode;
+    isRowMuted?: (row: Row) => boolean;
 };
 ```
 

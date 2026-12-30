@@ -38,7 +38,7 @@ Een toon heeft een betekenis en wordt nooit als versiering gebruikt. Er staat al
 
 Gemeten contrast: tekst op wit 16,5, op geel 10,7 en op `sky` 6,4. Wit op `petrol` 9,9 en op de lucht achter de inleiding minstens 5,0. Ondersteunende tekst op `mist` 5,6. De tonen halen minstens 5,9 en veldranden 3,7. De ondergrens is 4,5 voor tekst en 3 voor randen.
 
-`yellow` en `danger` hebben een `-hover`-variant. `danger-field` (`#fff5f4`) is de achtergrond van een veld met een fout.
+`yellow`, `mist` en `danger` hebben een `-hover`-variant. `danger-field` (`#fff5f4`) is de achtergrond van een veld met een fout.
 
 Er is geen donkere weergave in versie 1.
 

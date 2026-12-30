@@ -12,6 +12,7 @@
     --color-asphalt: #12393f;
     --color-sky: #4fb0ab;
     --color-mist: #e4f0ee;
+    --color-mist-hover: #d0e4e1;
     --color-yellow: #ffc914;
     --color-yellow-hover: #ffda5c;
     --color-inspection: #ff9b4a;
@@ -37,6 +38,8 @@
     --radius-control: 13px;
     --radius-alert: 16px;
     --radius-bar: 18px;
+    --radius-panel: 22px;
+    --radius-dialog: 26px;
     --shadow-bar: 0 8px 30px #0a2e3533;
 
     --font-sans: 'Instrument Sans', 'Segoe UI', sans-serif;
