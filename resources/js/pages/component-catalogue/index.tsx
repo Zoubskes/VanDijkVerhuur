@@ -15,6 +15,8 @@ import { Pagination } from '@/components/ui/pagination';
 import { SelectInput } from '@/components/ui/select-input';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { TextInput } from '@/components/ui/text-input';
+import { RangeCalendarExample } from '@/features/component-catalogue/range-calendar-example';
+import { TimelineBoardExample } from '@/features/component-catalogue/timeline-board-example';
 
 type ExampleRow = {
     id: number;
@@ -256,6 +258,14 @@ export default function ComponentCatalogue() {
                         </p>
                     </Dialog>
                 </Example>
+                <Example name="RangeCalendar">
+                    <RangeCalendarExample />
+                </Example>
+                <div className="lg:col-span-2">
+                    <Example name="TimelineBoard">
+                        <TimelineBoardExample />
+                    </Example>
+                </div>
                 <div className="lg:col-span-2">
                     <Example name="NavigationBar">
                         <NavigationBar

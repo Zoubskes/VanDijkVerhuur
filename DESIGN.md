@@ -19,6 +19,8 @@ Daarna gaat het om snelheid: Henk heeft een klant aan de telefoon. De prijs, of 
 | `mist` | `#e4f0ee` | Rustig vlak achter planbord en kalender |
 | `yellow` | `#ffc914` | Machines, belangrijkste actie, prijs, vandaag, betaalde dag |
 | `inspection` | `#ff9b4a` | Keuringsdag op planbord en kalender |
+| `finished` | `#c5d3d2` | Afgeronde afspraak op het planbord |
+| `today` | `#fff3c4` | Kolom van vandaag op het planbord |
 | `ink` | `#0c2226` | Tekst |
 | `muted` | `#4a6166` | Ondersteunende tekst |
 | `edge` | `#76898c` | Randen van velden |

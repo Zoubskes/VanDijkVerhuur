@@ -3,7 +3,7 @@
 De hele interface bestaat uit generieke componenten. Een knop, veld of tabel wordt één keer gemaakt en overal hergebruikt. Een wijziging in uiterlijk of toegankelijkheid hoeft dan maar op één plek.
 
 ::: info Status
-De catalogus hieronder zegt per component of hij er al is. Start de applicatie en open `/componenten` om ze te bekijken. Die pagina bestaat alleen lokaal. Het uiterlijk staat bij [Design](../design/index.md).
+Start de applicatie en open `/componenten` om ze te bekijken. Die pagina bestaat alleen lokaal. Het uiterlijk staat bij [Design](../design/index.md).
 :::
 
 ## De regel
@@ -39,25 +39,26 @@ export function MachineStatusBadge({ status }: MachineStatusBadgeProps) {
 
 ## Catalogus
 
-| Component | Waarvoor | Gebruikt bij | Status |
-| --- | --- | --- | --- |
-| `NavigationBar` | Merknaam, hoofdmenu en belangrijkste actie | `AppLayout` | Af |
-| `Button` | Een actie, met varianten en een bezig-staat | Opslaan, afzeggen | Af |
-| `ButtonLink` | Een link die eruitziet als een knop | Nieuwe afspraak | Af |
-| `PageHeader` | Gekleurde paginakop met titel | Afspraken, terreinlijst | Af |
-| `FormField` | Label, uitleg, veld en fout als één geheel | Elk formulier | Af |
-| `TextInput` | Tekst en telefoonnummer | Afspraak maken | Af |
-| `SelectInput` | Keuze uit een lijst | Machine kiezen | Af |
-| `DateInput` | Een dag kiezen, met het datumveld van de browser | Ophalen, terugbrengen | Af |
-| `DataTable` | Rijen en kolommen met lege staat | Machines, afspraken | Af |
-| `FilterTabs` | Snel filteren met links, zodat het filter in de URL staat. Met het aantal per keuze | Machines, afspraken | Af |
-| `RangeCalendar` | Twee dagen kiezen en per dag tonen wat die betekent | Afspraak maken | Volgt |
-| `TimelineBoard` | Rijen met balken over een aantal dagen | Planbord | Volgt |
-| `StatusBadge` | Status met tekst en kleur | Machinestatus | Af |
-| `Alert` | Melding op de pagina | Machine bezet, opgeslagen | Af |
-| `Dialog` | Venster voor een korte taak of bevestiging | Afzeggen, terugkomst | Af |
-| `Pagination` | Bladeren door een lange lijst | Afspraken | Af |
-| `EmptyState` | Uitleg als er niets is | Lege terreinlijst | Af |
+| Component | Waarvoor | Gebruikt bij |
+| --- | --- | --- |
+| `NavigationBar` | Merknaam, hoofdmenu en belangrijkste actie | `AppLayout` |
+| `Button` | Een actie, met varianten en een bezig-staat | Opslaan, afzeggen |
+| `ButtonLink` | Een link die eruitziet als een knop | Nieuwe afspraak |
+| `PageHeader` | Gekleurde paginakop met titel | Afspraken, terreinlijst |
+| `FormField` | Label, uitleg, veld en fout als één geheel | Elk formulier |
+| `TextInput` | Tekst en telefoonnummer | Afspraak maken |
+| `SelectInput` | Keuze uit een lijst | Machine kiezen |
+| `DateInput` | Een dag kiezen, met het datumveld van de browser | Ophalen, terugbrengen |
+| `DataTable` | Rijen en kolommen met lege staat | Machines, afspraken |
+| `FilterTabs` | Snel filteren met links, zodat het filter in de URL staat. Met het aantal per keuze | Machines, afspraken |
+| `RangeCalendar` | Twee dagen kiezen en per dag tonen wat die betekent | Afspraak maken |
+| `TimelineBoard` | Rijen met balken over een aantal dagen | Planbord |
+| `Legend` | Kleuren uitleggen waar geen ruimte is voor tekst | `RangeCalendar`, `TimelineBoard` |
+| `StatusBadge` | Status met tekst en kleur | Machinestatus |
+| `Alert` | Melding op de pagina | Machine bezet, opgeslagen |
+| `Dialog` | Venster voor een korte taak of bevestiging | Afzeggen, terugkomst |
+| `Pagination` | Bladeren door een lange lijst | Afspraken |
+| `EmptyState` | Uitleg als er niets is | Lege terreinlijst |
 
 We bouwen alleen wat een scherm nodig heeft.
 
@@ -92,6 +93,24 @@ type DataTableProps<Row> = {
     isRowMuted?: (row: Row) => boolean;
 };
 ```
+
+## Kalender en planbord
+
+`RangeCalendar` en `TimelineBoard` weten niet wat een keuring of een klant is. Ze krijgen per dag of balk een toon en een tekst, en plaatsen die alleen. De server bepaalt de betekenis, zie [ADR 0008](../architecture/decisions/0008-own-calendar-and-planning-board.md).
+
+| Verhuur | `RangeCalendar` | `TimelineBoard` |
+| --- | --- | --- |
+| Betaalde dag | `included` | |
+| Terugbrengdag | `boundary` | |
+| Keuring | `attention` | `closing` |
+| Weekend | `closed` | `isClosed` |
+| Bezet door een ander | `unavailable` | |
+| Botst met de keuze | `conflict` | |
+| Afspraak loopt, gepland, terug of te laat | | `active`, `upcoming`, `finished`, `problem` |
+
+- **Kalender met het toetsenbord:** Tab gaat naar de kalender, pijltjes naar een andere dag, Home en End naar het begin en eind van de week, Enter kiest.
+- **Planbord met het toetsenbord:** Tab gaat langs de balken. Klikken op een lege dag kan alleen met de muis, dus een pagina biedt die actie ook ergens anders aan.
+- **Overlap:** balken die elkaar raken, komen onder elkaar te staan.
 
 ## Eisen aan een generieke component
 

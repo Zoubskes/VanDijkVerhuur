@@ -16,6 +16,8 @@
     --color-yellow: #ffc914;
     --color-yellow-hover: #ffda5c;
     --color-inspection: #ff9b4a;
+    --color-finished: #c5d3d2;
+    --color-today: #fff3c4;
     --color-ink: #0c2226;
     --color-muted: #4a6166;
     --color-edge: #76898c;
@@ -42,6 +44,17 @@
     --radius-dialog: 26px;
     --shadow-bar: 0 8px 30px #0a2e3533;
 
+    /* The smallest text allowed by DESIGN.md. */
+    --text-xs: 13px;
+
+    --animate-highlight: highlight 1s 3;
+
+    @keyframes highlight {
+        50% {
+            box-shadow: 0 0 0 7px var(--color-yellow);
+        }
+    }
+
     --font-sans: 'Instrument Sans', 'Segoe UI', sans-serif;
     --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
 }
@@ -51,6 +64,15 @@
     max-width: 1320px;
     margin-inline: auto;
     padding-inline: max(16px, 3vw);
+}
+
+/* Days on which nothing can happen. The pattern also works without seeing colour. */
+@utility hatched {
+    background-image: repeating-linear-gradient(
+        135deg,
+        transparent 0 6px,
+        #cbd9d7 6px 8px
+    );
 }
 
 @layer base {
