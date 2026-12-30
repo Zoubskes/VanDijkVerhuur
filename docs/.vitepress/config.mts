@@ -12,6 +12,7 @@ export default withMermaid({
     siteTitle: 'Van Dijk Verhuur · Documentatie',
     nav: [
       { text: 'Product', link: '/product/vision-and-scope' },
+      { text: 'Use cases', link: '/use-cases/' },
       { text: 'Ontwikkelen', link: '/development/workflow' },
     ],
     sidebar: [
@@ -22,6 +23,18 @@ export default withMermaid({
           { text: 'Bedrijfsregels', link: '/product/business-rules' },
           { text: 'Begrippen', link: '/product/glossary' },
           { text: 'Roadmap en status', link: '/product/roadmap' },
+        ],
+      },
+      {
+        text: 'Use cases',
+        items: [
+          { text: 'Overzicht', link: '/use-cases/' },
+          { text: 'Machines bekijken', link: '/use-cases/view-machines' },
+          { text: 'Afspraak maken', link: '/use-cases/create-reservation' },
+          { text: 'Afspraken bekijken', link: '/use-cases/view-reservations' },
+          { text: 'Afspraak afzeggen', link: '/use-cases/cancel-reservation' },
+          { text: 'Terugkomst vastleggen', link: '/use-cases/register-return' },
+          { text: 'Terreinlijst bekijken', link: '/use-cases/view-yard-list' },
         ],
       },
       {

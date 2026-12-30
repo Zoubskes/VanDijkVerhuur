@@ -80,4 +80,4 @@ flowchart TD
 | Komt vandaag terug | Afspraken met terugbrengdag vandaag |
 | Te laat | Afspraken met een eerdere terugbrengdag, nog niet terug |
 
-Afgezegde afspraken staan er niet op. Te late machines blijven staan, anders verdwijnen ze uit beeld.
+Afgezegde afspraken staan er niet op. Te late machines blijven staan, anders verdwijnen ze uit beeld. Moet een machine vandaag weg terwijl hij nog niet terug is of in keuring staat, dan toont de lijst een waarschuwing.
