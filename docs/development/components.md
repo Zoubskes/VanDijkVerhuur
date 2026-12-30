@@ -3,7 +3,7 @@
 De hele interface bestaat uit generieke componenten. Een knop, veld of tabel wordt één keer gemaakt en overal hergebruikt. Een wijziging in uiterlijk of toegankelijkheid hoeft dan maar op één plek.
 
 ::: info Status
-Dit is het ontwerp. De componenten worden gebouwd in fase 5 van de [roadmap](../product/roadmap.md). Het uiterlijk staat bij [Design](../design/index.md).
+De catalogus hieronder zegt per component of hij er al is. Start de applicatie en open `/componenten` om ze te bekijken. Die pagina bestaat alleen lokaal. Het uiterlijk staat bij [Design](../design/index.md).
 :::
 
 ## De regel
@@ -39,26 +39,37 @@ export function MachineStatusBadge({ status }: MachineStatusBadgeProps) {
 
 ## Catalogus
 
-| Component | Waarvoor | Gebruikt bij |
-| --- | --- | --- |
-| `Button` | Een actie, met varianten en een bezig-staat | Opslaan, afzeggen |
-| `ButtonLink` | Een link die eruitziet als een knop | Nieuwe afspraak |
-| `PageHeader` | Gekleurde paginakop met titel | Afspraken, terreinlijst |
-| `FormField` | Label, uitleg, veld en fout als één geheel | Elk formulier |
-| `TextInput` | Tekst en telefoonnummer | Afspraak maken |
-| `SelectInput` | Keuze uit een lijst | Machine kiezen |
-| `DateInput` | Een dag kiezen, met het datumveld van de browser | Ophalen, terugbrengen |
-| `DataTable` | Rijen en kolommen met lege staat | Machines, afspraken |
-| `FilterTabs` | Snel filteren, met het aantal per keuze | Machines, afspraken |
-| `RangeCalendar` | Twee dagen kiezen en per dag tonen wat die betekent | Afspraak maken |
-| `TimelineBoard` | Rijen met balken over een aantal dagen | Planbord |
-| `StatusBadge` | Status met tekst en kleur | Machinestatus |
-| `Alert` | Melding op de pagina | Machine bezet, opgeslagen |
-| `Dialog` | Venster voor een korte taak of bevestiging | Afzeggen, terugkomst |
-| `Pagination` | Bladeren door een lange lijst | Afspraken |
-| `EmptyState` | Uitleg als er niets is | Lege terreinlijst |
+| Component | Waarvoor | Gebruikt bij | Status |
+| --- | --- | --- | --- |
+| `NavigationBar` | Merknaam, hoofdmenu en belangrijkste actie | `AppLayout` | Af |
+| `Button` | Een actie, met varianten en een bezig-staat | Opslaan, afzeggen | Af |
+| `ButtonLink` | Een link die eruitziet als een knop | Nieuwe afspraak | Af |
+| `PageHeader` | Gekleurde paginakop met titel | Afspraken, terreinlijst | Af |
+| `FormField` | Label, uitleg, veld en fout als één geheel | Elk formulier | Af |
+| `TextInput` | Tekst en telefoonnummer | Afspraak maken | Af |
+| `SelectInput` | Keuze uit een lijst | Machine kiezen | Af |
+| `DateInput` | Een dag kiezen, met het datumveld van de browser | Ophalen, terugbrengen | Af |
+| `DataTable` | Rijen en kolommen met lege staat | Machines, afspraken | Volgt |
+| `FilterTabs` | Snel filteren, met het aantal per keuze | Machines, afspraken | Volgt |
+| `RangeCalendar` | Twee dagen kiezen en per dag tonen wat die betekent | Afspraak maken | Volgt |
+| `TimelineBoard` | Rijen met balken over een aantal dagen | Planbord | Volgt |
+| `StatusBadge` | Status met tekst en kleur | Machinestatus | Af |
+| `Alert` | Melding op de pagina | Machine bezet, opgeslagen | Af |
+| `Dialog` | Venster voor een korte taak of bevestiging | Afzeggen, terugkomst | Volgt |
+| `Pagination` | Bladeren door een lange lijst | Afspraken | Volgt |
+| `EmptyState` | Uitleg als er niets is | Lege terreinlijst | Volgt |
 
 We bouwen alleen wat een scherm nodig heeft.
+
+## Een veld in een formulier
+
+`FormField` koppelt label, uitleg en fout aan het veld en geeft de eigenschappen daarvoor door. Zo kan niemand die koppeling vergeten:
+
+```tsx
+<FormField label="Bedrijfsnaam" error={errors.companyName}>
+    {(control) => <TextInput {...control} value={companyName} onValueChange={setCompanyName} />}
+</FormField>
+```
 
 ## Een generieke tabel
 

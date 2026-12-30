@@ -13,6 +13,7 @@
     --color-sky: #4fb0ab;
     --color-mist: #e4f0ee;
     --color-yellow: #ffc914;
+    --color-yellow-hover: #ffda5c;
     --color-inspection: #ff9b4a;
     --color-ink: #0c2226;
     --color-muted: #4a6166;
@@ -26,15 +27,37 @@
     --color-warning: #7d3a00;
     --color-warning-surface: #ffe0c2;
     --color-danger: #a8171b;
+    --color-danger-hover: #860f13;
     --color-danger-surface: #ffdcd8;
+    --color-danger-field: #fff5f4;
     --color-neutral: #40565a;
     --color-neutral-surface: #e5ebea;
+
+    --radius-badge: 8px;
+    --radius-control: 13px;
+    --radius-alert: 16px;
+    --radius-bar: 18px;
+    --shadow-bar: 0 8px 30px #0a2e3533;
 
     --font-sans: 'Instrument Sans', 'Segoe UI', sans-serif;
     --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
 }
 
+/* Every page uses the same width and side margin. */
+@utility page-width {
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: max(16px, 3vw);
+}
+
 @layer base {
+    /* Yellow is visible on dark surfaces, the dark ring on light ones. */
+    :focus-visible {
+        outline: 3px solid var(--color-yellow);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 6px var(--color-ink);
+    }
+
     body {
         color: var(--color-ink);
         background: var(--color-white);
