@@ -1,6 +1,6 @@
 # Frontendrichtlijnen
 
-Regels voor React en TypeScript. Alles wat je ziet of bedient komt uit de [generieke componenten](./components.md).
+Regels voor React en TypeScript. Alles wat je ziet of bedient komt uit de [generieke componenten](./components.md). Kleur, typografie en schermen staan bij [Design](../design/index.md).
 
 ## Waar hoort code?
 

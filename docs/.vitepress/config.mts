@@ -15,6 +15,7 @@ export default withMermaid({
       { text: 'Product', link: '/product/vision-and-scope' },
       { text: 'Use cases', link: '/use-cases/' },
       { text: 'Architectuur', link: '/architecture/' },
+      { text: 'Design', link: '/design/' },
       { text: 'Ontwikkelen', link: '/development/workflow' },
     ],
     sidebar: [
@@ -47,6 +48,10 @@ export default withMermaid({
           { text: 'Classes en flows', link: '/architecture/application-design' },
           { text: 'Besluiten (ADR)', link: '/architecture/decisions/' },
         ],
+      },
+      {
+        text: 'Design',
+        items: [{ text: 'Kleur, vorm en schermen', link: '/design/' }],
       },
       {
         text: 'Ontwikkelen',

@@ -10,6 +10,7 @@ Startpunt voor iedereen die code schrijft of reviewt. Deze pagina bevat de korte
 | Namen in code en scherm | [Begrippen](docs/product/glossary.md) |
 | Controllers, services, query's, repositories | [Backendrichtlijnen](docs/development/backend-guidelines.md) |
 | Pagina's en state | [Frontendrichtlijnen](docs/development/frontend-guidelines.md) |
+| Kleur, typografie, vorm en toon | [Design](DESIGN.md) |
 | Knoppen, velden, tabellen, meldingen | [Generieke componenten](docs/development/components.md) |
 | Summary's en commentaar | [Summary's en commentaar](docs/development/code-comments.md) |
 | Tests | [Testen](docs/development/testing.md) |

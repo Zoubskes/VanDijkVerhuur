@@ -25,6 +25,9 @@ features:
   - title: Architectuur
     details: De lagen, het datamodel, de classes per use case en de besluiten erachter.
     link: /architecture/
+  - title: Design
+    details: Kleur, typografie, componenten en schermen, met een klikbaar prototype.
+    link: /design/
   - title: Ontwikkelen
     details: Richtlijnen voor backend, frontend, generieke componenten en tests.
     link: /development/workflow

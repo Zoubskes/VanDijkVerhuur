@@ -1,6 +1,6 @@
 # ADR 0007 · Eigen generieke componenten met Tailwind
 
-**Status** · Geaccepteerd
+**Status** · Geaccepteerd, voor datums aangevuld door [ADR 0008](./0008-own-calendar-and-planning-board.md)
 
 **Datum** · 2026-12-30
 

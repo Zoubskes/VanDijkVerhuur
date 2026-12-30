@@ -11,6 +11,7 @@ Een Architecture Decision Record (ADR) bewaart waarom we een keuze maakten en wa
 | [0005 · Prijs vastleggen bij de afspraak, in centen](./0005-agreed-price-on-reservation.md) | Geaccepteerd |
 | [0006 · Status berekenen, niet opslaan](./0006-computed-status.md) | Geaccepteerd |
 | [0007 · Eigen generieke componenten met Tailwind](./0007-generic-components-with-tailwind.md) | Geaccepteerd |
+| [0008 · Eigen kalender en planbord](./0008-own-calendar-and-planning-board.md) | Geaccepteerd |
 
 ## Nog te besluiten
 

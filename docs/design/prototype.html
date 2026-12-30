@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Van Dijk Verhuur prototype</title>
+<meta name="claude:search" content="Klikbaar prototype van een verhuurplanning voor bouwmachines. Een getekend terrein toont welke machines er staan, een planbord met balken toont wie wat huurt, en op een kalender boek je met de prijs in beeld. Petrolblauw met gele machines. Ook: rental planner mock-up, Gantt planbord, reserveringssysteem, componentenoverzicht.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --petrol:#0b4a55; --deep:#0a2e35; --asphalt:#12393f; --sky:#4fb0ab; --mist:#e4f0ee;
+  --yellow:#ffc914; --ink:#0c2226; --muted:#4a6166; --edge:#76898c; --hair:#d3dedd; --ground:#fff;
+  --success:#0f5f3a; --success-bg:#d3f1de; --info:#0b4a55; --info-bg:#cfe9ea;
+  --warning:#7d3a00; --warning-bg:#ffe0c2; --danger:#a8171b; --danger-bg:#ffdcd8; --neutral:#40565a; --neutral-bg:#e5ebea;
+  --head:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{color-scheme:light;margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 "Instrument Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:900;line-height:.94;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,8vw,104px)}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-size:25px;font-weight:800;line-height:1.05}
+p{margin:0} a{color:inherit} button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+main:focus{outline:0;box-shadow:none}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:max(16px,3vw)}
+.mach{display:block;width:100%;height:auto;overflow:visible}
+
+/* Header floats over the coloured top of every page */
+.top{position:fixed;inset:0 0 auto;z-index:20;padding:12px max(12px,2vw);pointer-events:none}
+.top>div{pointer-events:auto;max-width:1320px;margin:auto;display:flex;align-items:center;gap:6px;background:#fff;border-radius:18px;padding:6px 6px 6px 20px;box-shadow:0 8px 30px #0a2e3533}
+.brand{font:900 25px/1 var(--head);text-decoration:none;margin-right:auto;white-space:nowrap}
+.top nav{display:flex;gap:2px}
+.top nav a{display:grid;place-items:center;min-height:46px;padding-inline:16px;border-radius:13px;text-decoration:none;font-weight:600}
+.top nav a:hover{background:var(--mist)}
+.top nav a[aria-current]{background:var(--petrol);color:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border:2px solid var(--ink);border-radius:13px;background:#fff;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;white-space:nowrap;color:var(--ink)}
+.btn:hover{background:var(--mist)}
+.btn.primary{background:var(--yellow);border-color:var(--yellow)}
+.btn.primary:hover{background:#ffda5c;border-color:#ffda5c}
+.btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn.danger:hover{background:#860f13}
+.btn.quiet{border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:4px;padding-inline:12px}
+.btn.big{min-height:60px;font-size:19px;border-radius:16px;padding-inline:30px}
+.badge{display:inline-block;padding:4px 11px;border-radius:8px;font-weight:700;font-size:14.5px;line-height:1.35;white-space:nowrap}
+.success{color:var(--success);background:var(--success-bg)} .info{color:var(--info);background:var(--info-bg)}
+.warning{color:var(--warning);background:var(--warning-bg)} .danger-t{color:var(--danger);background:var(--danger-bg)} .neutral{color:var(--neutral);background:var(--neutral-bg)}
+.alert{padding:16px 22px;border-radius:16px;margin-bottom:14px}
+.alert strong{display:block;font:800 23px/1.15 var(--head)}
+
+/* Yard scene */
+.scene{position:relative;background:linear-gradient(#0b4a55,#236f73 45%,var(--sky) 62%);color:#fff;overflow:hidden;isolation:isolate}
+.scene .wrap{position:relative;padding-top:116px}
+.scene h1{max-width:5.6em;font-size:clamp(52px,10vw,138px);line-height:.86}
+.scene .lead{font-size:clamp(17px,1.6vw,21px);margin-top:16px;max-width:34em;text-wrap:pretty}
+.far{position:absolute;inset:0 0 auto;width:100%;height:calc(100% - 320px);z-index:-1}
+.bays{position:relative;margin-top:34px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#ffffff66 transparent}
+.bays::before{content:"";position:absolute;inset:86px 0 0;min-width:1060px;background:var(--asphalt);z-index:-1}
+.bays>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:1060px;max-width:1480px;margin:auto;padding:0 24px 26px}
+.bay{position:relative;border:0;background:none;cursor:pointer;padding:0 6px 12px;text-align:center;color:#fff;display:grid;align-content:end;min-height:186px}
+.bay::after{content:"";position:absolute;left:0;bottom:12px;width:3px;height:74px;background:#ffffffa6;transform:skewX(-14deg)}
+.bay:nth-child(7n+1)::after{display:none}
+.bay .mach{width:min(100%,calc(150px*var(--s,1)));margin:0 auto 4px;transition:transform .25s}
+.bay:hover .mach{transform:translateY(-8px) scale(1.05)}
+.bay b{font:900 23px/1 var(--head)}
+.bay small{font-size:14px;line-height:1.3;min-height:37px;display:block;color:#d5e9e8}
+.bay .gone{height:88px;margin:0 14px 10px;border:3px dashed #ffffff70;border-radius:14px;display:grid;place-items:center;font-weight:600;font-size:15px;padding:6px;line-height:1.2}
+.bay .gone.late{border-color:#ff8f85;color:#ffc9c3}
+.bay .tag{justify-self:center;margin-bottom:4px;background:#ff9b4a;color:#2b1300;border-radius:7px;padding:2px 9px;font-weight:700;font-size:14px}
+
+/* Sections, tools */
+.block{padding-block:clamp(36px,5vw,64px)}
+.tools{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin:20px 0 22px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:46px;padding:6px 16px;border:0;border-radius:13px;background:var(--mist);font-weight:600;cursor:pointer;display:flex;align-items:center;gap:9px}
+.tabs button:hover{background:#d0e4e1}
+.tabs button[aria-pressed=true]{background:var(--petrol);color:#fff}
+.tabs b{font:900 24px/1 var(--head)}
+.field{display:grid;gap:6px;align-content:start}
+.field label{font-weight:700}
+.field small{font-size:14.5px;color:var(--muted)}
+.field .err{font-weight:700;color:var(--danger)}
+input,select{width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--edge);border-radius:13px;background:#fff;color:var(--ink);font:500 17px/1.3 "Instrument Sans",sans-serif}
+[aria-invalid=true]{border-color:var(--danger);background:#fff5f4}
+.search{width:min(310px,100%)}
+.empty{background:var(--mist);border-radius:22px;padding:40px 22px;text-align:center}
+.empty p{color:var(--muted);margin:8px 0 18px} .empty.small{padding:22px;text-align:left} .empty.small p{margin:0}
+
+/* Planning board */
+.boardhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.scroll{overflow-x:auto}
+.board{border-radius:24px;background:var(--mist);padding:8px;overflow-x:auto}
+.board>div{min-width:1080px}
+.line{display:grid;grid-template-columns:272px minmax(0,1fr);background:#fff;margin-top:4px;border-radius:14px}
+.line.hd{background:none;margin:0}
+.who{display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px;align-items:center;padding:7px 12px;position:sticky;left:0;z-index:3;background:inherit;border-radius:14px}
+.line.hd .who{background:var(--mist);display:block;font-weight:700;align-self:center}
+.who strong{display:block;font:800 20px/1.05 var(--head)}
+.who small{font-size:14px;color:var(--muted);display:block}
+.lane{position:relative;display:grid;grid-template-columns:repeat(21,minmax(0,1fr));min-height:66px;cursor:cell}
+.lane i{border-left:1px solid var(--hair)}
+.lane i.we{background:repeating-linear-gradient(135deg,#eef3f2 0 5px,#dbe5e4 5px 7px)}
+.lane i.now{background:#fff3c4}
+.lane i:not(.we,.past):hover{background:var(--yellow)}
+.hd .lane{min-height:52px;cursor:default}
+.hd .lane span{text-align:center;font-size:13.5px;line-height:1.1;padding-top:8px;border-radius:10px;color:var(--muted)}
+.hd .lane b{display:block;font:900 21px/1 var(--head);color:var(--ink)}
+.hd .lane .now{background:var(--yellow);color:var(--ink)}
+.bar{position:absolute;top:10px;bottom:10px;border:0;padding:0;border-radius:11px;overflow:hidden;display:flex;cursor:pointer;text-align:left;font-weight:700;font-size:14.5px;line-height:1.15;background:var(--petrol);color:#fff;transform-origin:left}
+.bar:hover{filter:brightness(1.12);z-index:2}
+.bar span{flex:1;padding:0 10px;align-self:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar em{align-self:stretch;flex:none;background:#ff9b4a;color:#2b1300;font-style:normal;display:grid;place-items:center;font-size:13px}
+.bar.planned{background:var(--sky);color:var(--ink)} .bar.returned{background:#c5d3d2;color:var(--ink)} .bar.late{background:var(--danger)}
+.lane:has(.bar.late) .bar{top:calc(50% + 2px);bottom:5px}
+.lane:has(.bar.late) .bar.late{top:5px;bottom:calc(50% + 2px)}
+.bar.new{animation:pulse 1s 3}
+@keyframes pulse{50%{box-shadow:0 0 0 7px var(--yellow)}}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:15px}
+.key span::before{content:"";display:inline-block;width:18px;height:18px;border-radius:5px;background:var(--c);vertical-align:-3px;margin-right:8px}
+
+/* Booking */
+.book{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:100vh}
+.stage{color:#fff;display:flex;flex-direction:column;background:var(--asphalt)}
+.stage .air{flex:1;display:flex;flex-direction:column;background:linear-gradient(#0b4a55,#236f73 60%,var(--sky));padding:120px clamp(16px,3.4vw,56px) 0}
+.stage #say{padding:34px clamp(16px,3.4vw,56px) 40px;min-height:330px}
+.stage .pic{flex:1;display:grid;place-items:end center;padding-top:30px;margin-bottom:-26px}
+.stage .pic .mach{width:min(100%,430px)}
+.stage h1{font-size:clamp(40px,5vw,70px)}
+.stage .price{font:900 clamp(84px,11vw,168px)/.82 var(--head);color:var(--yellow);font-variant-numeric:tabular-nums}
+.stage .bezet{font:900 clamp(60px,7vw,104px)/.86 var(--head);color:#ffb4ab}
+.stage .say{font-size:19px;margin-top:14px;max-width:32em}
+.stage dl{color:#d5e9e8}
+.form{padding:120px clamp(16px,3.4vw,56px) 48px}
+form{display:grid;gap:22px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:14px 0 0}
+.facts dt{opacity:.85} .facts dd{margin:0;font-weight:700}
+.cal{background:var(--mist);border-radius:22px;padding:14px}
+.cal header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal header strong{font:900 27px/1 var(--head)}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.grid7>span{text-align:center;font-size:14px;color:var(--muted);font-weight:600}
+.day{min-height:62px;border:2px solid transparent;border-radius:12px;background:#fff;padding:6px 7px;text-align:left;cursor:pointer;display:grid;align-content:space-between;overflow:hidden}
+.day b{font:900 23px/1 var(--head)}
+.day small{font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.day:not(:disabled):hover{border-color:var(--ink)}
+.day:disabled{cursor:not-allowed;background:transparent;color:var(--muted)}
+.day.shut{background:repeating-linear-gradient(135deg,transparent 0 6px,#cbd9d7 6px 8px)}
+.day.taken{background:var(--danger-bg);color:var(--danger)}
+.day.paid{background:var(--yellow);color:var(--ink)}
+.day.back{background:#fff;border-color:var(--ink);color:var(--ink)}
+.day.check{background:#ff9b4a;color:#2b1300}
+.day.clash{background:var(--danger);color:#fff}
+
+/* Coloured page top, reservations */
+.crown{background:var(--petrol);color:#fff;padding-top:120px;padding-bottom:36px}
+.crown p{font-size:19px;margin-top:12px;color:#d5e9e8}
+table{width:100%;border-collapse:collapse}
+caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+th{text-align:left;font-size:15px;color:var(--muted);padding:8px 12px;white-space:nowrap}
+td{padding:12px;border-top:1px solid var(--hair);vertical-align:middle}
+th:first-child,td:first-child{padding-left:0} th:last-child,td:last-child{padding-right:0}
+.end{text-align:right} .num{font:900 25px/1 var(--head);white-space:nowrap}
+.cell{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:center}
+td strong{font:800 21px/1.05 var(--head);display:block} td small{display:block;font-size:14.5px;color:var(--muted)}
+tr.off .mach{filter:grayscale(1);opacity:.5} tr.off td{color:var(--muted)}
+.acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+
+dialog{border:0;border-radius:26px;padding:0;width:min(500px,calc(100vw - 28px));color:var(--ink);overflow:hidden}
+dialog::backdrop{background:#0a2e35cc}
+dialog .pic{background:linear-gradient(#236f73,var(--sky) 77.5%,var(--asphalt) 78%);padding:20px 0 12px} dialog .pic .mach{width:190px;margin:auto}
+dialog form{padding:24px;gap:18px} dialog h2{font-size:36px} dialog .facts{margin:0}
+dialog .foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+
+/* Yard list */
+.yardpage{background:var(--deep);color:#fff;padding-bottom:64px;min-height:100vh}
+.yardpage .wrap{padding-top:120px}
+.yardpage .lead{font-size:20px;margin:12px 0 30px;color:#d5e9e8}
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.lanes>section{border-radius:28px;padding:24px;color:var(--ink)}
+.go{background:var(--yellow)} .come{background:var(--sky)} section.late{background:#ffb4ab;color:var(--ink);border-radius:28px;padding:24px;margin-bottom:20px}
+section>h2{display:flex;justify-content:space-between;margin-bottom:16px}
+.jobs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.jobs li{background:#fff;border-radius:18px;padding:12px 18px 12px 12px;display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:center}
+.jobs .nr{font:900 34px/1 var(--head)} .jobs a{white-space:nowrap;font-weight:600} .jobs .badge{margin-top:6px}
+.go .empty,.come .empty{background:#ffffff80} .go .empty p,.come .empty p{color:var(--ink)}
+
+/* Catalogue */
+.cat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cat article{background:var(--mist);border-radius:24px;padding:24px} .cat article>p{color:var(--muted);margin:6px 0 18px} .cat .wide{grid-column:1/-1}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px} .sw div{height:92px;border-radius:14px;padding:12px;font-weight:700;display:flex;align-items:end;border:2px solid #fff}
+
+.proto{background:var(--ink);color:#fff} .proto .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-block:16px;font-size:15px}
+.proto p{flex:1 1 260px} .proto label{display:flex;align-items:center;gap:10px} .proto input{width:auto;min-height:46px}
+.proto .btn{background:none;color:#fff;border-color:#ffffff80} .proto .btn:hover{background:#ffffff1f}
+
+@media(max-width:960px){.book,.lanes{grid-template-columns:minmax(0,1fr)}.stage #say{min-height:0;padding-bottom:28px}.stage .pic .mach{width:240px}.form{padding-top:32px}}
+@media(max-width:700px){
+  .top{padding:8px} .top>div{flex-wrap:wrap;padding:6px;gap:4px} .brand{font-size:23px;padding-left:8px} .top .btn{padding-inline:12px;font-size:15px} .top nav{order:3;width:100%} .top nav a{flex:1;padding-inline:4px}
+  .scene .wrap,.stage .air,.crown,.yardpage .wrap{padding-top:136px} .top{position:absolute}
+  .cat{grid-template-columns:minmax(0,1fr)}
+  .line{grid-template-columns:150px minmax(0,1fr)} .who{grid-template-columns:minmax(0,1fr);padding:8px 10px} .who .mach{display:none} .who strong{font-size:18px}
+  .day{padding:5px;min-height:52px} .day small{display:none}
+  thead{display:none} tr{display:grid;gap:8px;padding:16px 0;border-top:1px solid var(--hair)} td{border:0;padding:0;text-align:left!important} .acts{justify-content:flex-start}
+  .jobs li{grid-template-columns:78px minmax(0,1fr);gap:12px} section.late,.lanes>section{padding:18px 14px} .boardhead .btn{padding-inline:12px;font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .btn,.tabs button,.day{transition:background-color .15s,border-color .15s}
+  .bay .mach,.bay .gone{animation:park .55s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:calc(var(--i)*35ms)}
+  @keyframes park{from{transform:translateX(70px)}}
+  .bar{animation:grow .5s cubic-bezier(.2,.9,.3,1) backwards} @keyframes grow{from{transform:scaleX(.2)}}
+  .bar.new{animation:grow .5s,pulse 1s .5s 3}
+  .arm{transform-box:view-box;animation:sway 6s ease-in-out infinite alternate} @keyframes sway{to{transform:rotate(-5deg)}}
+  .drum{transform-box:view-box;transform-origin:104px 80px;animation:sway 3s ease-in-out infinite alternate}
+  .stage .pic .mach{animation:park .5s cubic-bezier(.2,1.2,.4,1)}
+}
+</style>
+</head>
+<body>
+<header class="top"><div>
+  <a class="brand" href="#machines">Van Dijk Verhuur</a>
+  <nav aria-label="Hoofdmenu" id="nav"></nav>
+  <a class="btn primary" href="#nieuw">Nieuwe afspraak</a>
+</div></header>
+<main id="main" tabindex="-1"></main>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<footer class="proto"><div class="wrap">
+  <p>Prototype met verzonnen klanten, machines en prijzen. Niets wordt bewaard.</p>
+  <label for="today">Doe alsof het vandaag is <input type="date" id="today"></label>
+  <a class="btn" href="#componenten">Componenten</a>
+  <button class="btn" type="button" id="reset">Opnieuw beginnen</button>
+</div></footer>
+
+<script>
+{
+/* ---------- Dates: plain YYYY-MM-DD text, calculated in UTC so no time zone can shift a day ---------- */
+const at = d => new Date(d + 'T00:00:00Z');
+const add = (d, n) => { const x = at(d); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const isWorkday = d => at(d).getUTCDay() % 6 !== 0;
+const step = (d, dir) => { do d = add(d, dir); while (!isWorkday(d)); return d; };
+const nextWorkday = d => step(d, 1);
+const shift = (d, n) => { for (let i = 0; i < Math.abs(n); i++) d = step(d, Math.sign(n)); return d; };
+const fmt = o => { const f = new Intl.DateTimeFormat('nl-NL', { timeZone: 'UTC', ...o }); return d => f.format(at(d)); };
+const longDay = fmt({ weekday: 'long', day: 'numeric', month: 'long' });
+const shortDay = fmt({ weekday: 'short', day: 'numeric', month: 'short' });
+const weekday = fmt({ weekday: 'short' });
+const dayMonth = fmt({ day: 'numeric', month: 'short' });
+const euro = c => new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR', minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(c / 100);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const $ = id => document.getElementById(id);
+
+/* ---------- Sample data, relative to today so the demo is always filled ---------- */
+const realToday = () => { const n = new Date(); return [n.getFullYear(), n.getMonth() + 1, n.getDate()].map(x => String(x).padStart(2, '0')).join('-'); };
+const seed = () => {
+  const real = realToday(), today = isWorkday(real) ? real : nextWorkday(real);
+  const machines = [
+    ['Hoogwerker 12 meter', 'HW-012', 14500], ['Hoogwerker 16 meter', 'HW-016', 18500], ['Hoogwerker 20 meter', 'HW-020', 24000], ['Schaarlift 8 meter', 'SL-008', 9500],
+    ['Minigraver 1,0 ton', 'MG-010', 9000], ['Minigraver 1,8 ton', 'MG-018', 11000], ['Minigraver 2,7 ton', 'MG-027', 13500],
+    ['Trilplaat 90 kilo', 'TP-090', 3500], ['Trilplaat 160 kilo', 'TP-160', 4500], ['Trilplaat 400 kilo', 'TP-400', 7000],
+    ['Knikmops 1,2 ton', 'KM-012', 12500], ['Trilstamper', 'TS-065', 3800], ['Betonmolen 140 liter', 'BM-140', 2500], ['Aggregaat 6 kVA', 'AG-006', 4000],
+  ].map(([name, number, rate], i) => ({ id: i + 1, name, number, rate }));
+  const s = { today, machines, reservations: [], form: {}, machineFilter: { q: '', status: 'all' }, reservationFilter: { q: '', state: 'all' } };
+  const r = (m, company, phone, from, to, extra = {}) => {
+    const machine = machines[m - 1], pickup = shift(today, from), ret = shift(today, to), returned = extra.returned === undefined ? null : shift(today, extra.returned);
+    const rate = extra.rate ?? machine.rate;
+    s.reservations.push({ id: s.reservations.length + 1, machineId: m, company, phone, pickup, ret, returned, blocked: nextWorkday(returned ?? ret), rate, total: rate * paidDays(pickup, ret).length, cancelled: extra.cancelled !== undefined });
+  };
+  r(8, 'Stratenmakersbedrijf Kuiper', '0187-555 014', -9, -7, { returned: -7 });
+  r(5, 'Bouwbedrijf Jansen', '0187-555 021', -8, -5, { returned: -4, rate: 8500 });
+  r(3, 'Schilderwerken De Wit', '010-555 0132', -6, -4, { cancelled: 1 });
+  r(6, 'Hoveniersbedrijf Groen', '06-555 01 446', -5, -2);
+  r(4, 'Installatiebureau Smit', '010-555 0177', -4, -1, { returned: -1 });
+  r(9, 'Van Vliet Bestrating', '0187-555 038', -3, 1, { returned: 0 });
+  r(1, 'Bouwbedrijf Jansen', '0187-555 021', -2, 2);
+  r(10, 'Aannemer Bakker & Zn', '078-555 0109', -2, 0);
+  r(13, 'Metselwerken Peeters', '06-555 01 780', -1, 0);
+  r(6, 'Rioolservice Zuid', '010-555 0190', 0, 3);
+  r(2, 'Dakdekkers Verhoeven', '06-555 01 213', 0, 4);
+  r(12, 'Van Vliet Bestrating', '0187-555 038', 0, 1);
+  r(11, 'Tuincentrum De Linde', '078-555 0155', 2, 4);
+  r(1, 'Schilderwerken De Wit', '010-555 0132', 6, 8);
+  r(7, 'Aannemer Bakker & Zn', '078-555 0109', 3, 7, { cancelled: 1 });
+  return s;
+};
+
+/* ---------- Business rules, as documented. In the real app these live on the server ---------- */
+const paidDays = (pickup, ret) => { const days = []; for (let d = pickup; d < ret; d = add(d, 1)) if (isWorkday(d)) days.push(d); return days.length ? days : [pickup]; };
+let S = null;
+const machineOf = r => S.machines.find(m => m.id === r.machineId);
+const isOut = r => !r.cancelled && !r.returned && r.pickup <= S.today;
+const isLate = r => isOut(r) && r.ret < S.today;
+const lastBlocked = r => { const soonest = nextWorkday(S.today); return isLate(r) && r.blocked < soonest ? soonest : r.blocked; };
+const findConflict = (machineId, pickup, blocked) => S.reservations
+  .filter(r => r.machineId === machineId && !r.cancelled && r.pickup <= blocked && lastBlocked(r) >= pickup)
+  .sort((a, b) => a.pickup.localeCompare(b.pickup))[0] ?? null;
+const machineStatus = m => {
+  const list = S.reservations.filter(r => r.machineId === m.id && !r.cancelled).sort((a, b) => a.pickup.localeCompare(b.pickup));
+  const out = list.find(isOut);
+  if (out) return { key: 'rented', r: out };
+  const checking = list.find(r => r.returned && r.blocked >= S.today);
+  return checking ? { key: 'inspection', r: checking } : { key: 'available', r: null };
+};
+const stateOf = r => r.cancelled ? 'cancelled' : r.returned ? 'returned' : isLate(r) ? 'late' : isOut(r) ? 'running' : 'planned';
+const canCancel = r => !r.cancelled && !r.returned && S.today <= r.pickup;
+const canReturn = r => isOut(r);
+const conflictText = r => isLate(r)
+  ? `${r.company} had hem ${longDay(r.ret)} moeten terugbrengen, maar hij is nog niet terug. Op zijn vroegst mee vanaf ${longDay(nextWorkday(lastBlocked(r)))}.`
+  : `Bezet door ${r.company} van ${longDay(r.pickup)} tot en met ${longDay(r.returned ?? r.ret)}. ${cap(longDay(r.blocked))} is de keuring.`;
+
+/* ---------- Drawings: one per kind of machine, standing on y=160 in a 200x170 box ---------- */
+const Y = '#ffc914', YD = '#dd9a00', YL = '#ffe588', K = '#13272b', G = '#5d7478', GL = '#a9e0e4', ME = '#dfe9e9', OR = '#ff7a3d';
+const wheel = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${K}"/><circle cx="${x}" cy="${y}" r="${r * .55}" fill="${ME}"/><circle cx="${x}" cy="${y}" r="${r * .22}" fill="${G}"/>`;
+const ln = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const worker = (x, y) => `<path d="M${x - 8} ${y}v-15q0-7 8-7t8 7v15z" fill="${OR}"/><path d="M${x - 8} ${y - 9}h16v3h-16z" fill="${YL}"/><circle cx="${x}" cy="${y - 27}" r="6" fill="#d99a72"/><path d="M${x - 8} ${y - 28}a8 8 0 0 1 16 0z" fill="#fff"/>`;
+const DRAW = {
+  boom: `<g class="arm" style="transform-origin:74px 104px">${ln('M74 104 46 48', YD, 13)}${ln('M46 48 152 32', Y, 13)}${ln('M50 44 150 29', YL, 3)}<circle cx="46" cy="48" r="8" fill="${K}"/>${ln('M152 32l10 12', K, 7)}${worker(170, 44)}<path d="M148 42h46v6h-46z" fill="${K}"/>${ln('M150 42V20h42v22M150 31h42', K, 3)}</g>
+    <path d="M36 122h122l6 16H32z" fill="${YD}"/><path d="M50 100q0-8 8-8h70q10 0 10 10v22H50z" fill="${Y}"/><path d="M50 100q0-8 8-8h70q6 0 8 5H50z" fill="${YL}"/><path d="M102 104h26v12h-26z" fill="${K}"/>${ln('M107 108h16M107 112h16', G, 2)}${wheel(58, 143, 18)}${wheel(136, 143, 18)}`,
+  scissor: `${[0, 1, 2].map(i => ln(`M58 ${122 - i * 26} 142 ${96 - i * 26}`, YD, 8) + ln(`M142 ${122 - i * 26} 58 ${96 - i * 26}`, Y, 8) + `<circle cx="100" cy="${109 - i * 26}" r="4" fill="${K}"/>`).join('')}${worker(84, 42)}<path d="M38 38h124v9H38z" fill="${K}"/>${ln('M42 38V10h116v28M42 24h116M80 10v28M120 10v28', K, 3.5)}
+    <path d="M38 118h124q6 0 6 7v17H32v-17q0-7 6-7z" fill="${Y}"/><path d="M38 118h124q5 0 6 6H32q1-6 6-6z" fill="${YL}"/><path d="M84 128h32v9H84z" fill="${K}"/>${wheel(60, 146, 15)}${wheel(140, 146, 15)}`,
+  dig: `<path d="M22 130h12v30H18q-2-16 4-30z" fill="${YD}"/>${ln('M30 146h20', G, 6)}
+    <g class="arm" style="transform-origin:120px 108px">${ln('M120 108Q126 62 150 40', Y, 15)}${ln('M126 86q6-26 20-42', YL, 3)}${ln('M150 40 178 92', YD, 11)}${ln('M128 100 148 68', ME, 5)}<circle cx="150" cy="40" r="6" fill="${K}"/><path d="M166 88l24 2q4 22-10 32-16-2-22-14z" fill="${K}"/><path d="M158 108l-6 8 10 1zM168 117l-4 9 9-3z" fill="${ME}"/></g>
+    <path d="M54 34h54l8 60H54z" fill="${K}"/><path d="M61 42h40l6 44H61z" fill="${GL}"/><path d="M61 86 88 42h12L73 86z" fill="#fff" opacity=".45"/><path d="M48 28h66q5 0 5 9H48z" fill="${Y}"/>
+    <path d="M38 98q0-8 8-8h80q12 0 12 12v24H38z" fill="${Y}"/><path d="M38 98q0-8 8-8h80q9 0 11 7H38z" fill="${YL}"/><path d="M38 116h100v10H38z" fill="${YD}"/><path d="M46 102h22v9H46z" fill="${K}"/>
+    <rect x="34" y="128" width="112" height="32" rx="16" fill="${K}"/><rect x="42" y="135" width="96" height="18" rx="9" fill="${G}"/>${[54, 78, 102, 126].map(x => `<circle cx="${x}" cy="144" r="7" fill="${ME}"/>`).join('')}`,
+  plate: `${ln('M76 116 30 50H12', K, 8)}${ln('M58 90 74 78', K, 5)}<path d="M28 138l12 4h112l16-10 8 4-16 24H42z" fill="${K}"/><path d="M42 146h112l-6 8H46z" fill="${G}"/>
+    <path d="M62 108q0-8 8-8h66q10 0 10 10v30H62z" fill="${Y}"/><path d="M62 108q0-8 8-8h66q8 0 10 7H62z" fill="${YL}"/><path d="M62 130h84v10H62z" fill="${YD}"/><rect x="78" y="66" width="52" height="36" rx="5" fill="${K}"/>${ln('M86 76h22M86 84h22M86 92h22', G, 3)}<circle cx="120" cy="84" r="8" fill="${ME}"/><rect x="82" y="52" width="42" height="16" rx="7" fill="${YD}"/><circle cx="102" cy="119" r="9" fill="${K}"/>`,
+  load: `${ln('M52 92V40M96 92V40', K, 6)}<path d="M40 30h68q5 0 5 11H40z" fill="${Y}"/><path d="M62 78h20v18H62z" fill="${K}"/><path d="M60 58h7v38h-7z" fill="${K}"/>
+    <path d="M22 100q0-10 10-10h66v42H28q-6 0-6-8z" fill="${Y}"/><path d="M22 100q0-10 10-10h66v8H22z" fill="${YL}"/><path d="M30 104h18v14H30z" fill="${K}"/><path d="M102 104h34q6 0 6 8v20h-40z" fill="${YD}"/>
+    <g class="arm" style="transform-origin:112px 108px">${ln('M112 106 160 122', Y, 12)}${ln('M114 103 156 117', YL, 3)}<path d="M152 100l10-2q4 26 34 40v10h-40q-12-24-4-48z" fill="${K}"/></g>${wheel(52, 138, 22)}${wheel(124, 138, 22)}`,
+  ram: `${ln('M88 88 48 70V46h62', K, 8)}<path d="M66 146h64q10 4 12 14H60q0-10 6-14z" fill="${K}"/>${[112, 122, 132].map(y => `<rect x="80" y="${y}" width="38" height="11" rx="5" fill="${G}"/>`).join('')}<path d="M84 142h30v8H84z" fill="${K}"/>
+    <path d="M72 78q0-10 10-10h38q10 0 10 10v34H72z" fill="${Y}"/><path d="M72 78q0-10 10-10h38q8 0 10 8H72z" fill="${YL}"/><rect x="126" y="76" width="28" height="30" rx="5" fill="${K}"/>${ln('M133 84h14M133 91h14M133 98h14', G, 3)}<rect x="82" y="52" width="40" height="18" rx="8" fill="${YD}"/>`,
+  mix: `${ln('M100 96 58 156M106 96l42 60M66 144h76', G, 8)}<g class="drum"><path d="M46 60 92 34l48 22 8 40-26 26-44-4-30-30z" fill="${Y}"/><path d="M46 60 92 34l48 22 2 9-48-18-46 24z" fill="${YL}"/><path d="M80 118l42 4 26-26-3-14-28 28-50-7z" fill="${YD}"/>${ln('M94 47 104 120', K, 6)}<ellipse cx="50" cy="75" rx="9" ry="18" transform="rotate(-24 50 75)" fill="${K}"/></g>${wheel(58, 146, 15)}<circle cx="160" cy="98" r="15" fill="none" stroke="${K}" stroke-width="6"/>`,
+  gen: `<rect x="32" y="66" width="136" height="88" rx="16" fill="none" stroke="${K}" stroke-width="9"/><rect x="60" y="56" width="80" height="24" rx="10" fill="${YD}"/><rect x="90" y="50" width="20" height="9" rx="4" fill="${K}"/>
+    <rect x="44" y="80" width="112" height="64" rx="7" fill="${Y}"/><path d="M44 87q0-7 7-7h98q7 0 7 7v2H44z" fill="${YL}"/><rect x="54" y="96" width="44" height="38" rx="5" fill="${K}"/>${[66, 86].map(x => `<circle cx="${x}" cy="108" r="6" fill="${GL}"/>`).join('')}<circle cx="66" cy="124" r="4" fill="${OR}"/>${ln('M78 124h14', ME, 3)}${ln('M110 100h36M110 109h36M110 118h36M110 127h36', YD, 4)}<path d="M46 152h16v9H46zM138 152h16v9h-16z" fill="${K}"/>`,
+};
+const KIND = { HW: 'boom', SL: 'scissor', MG: 'dig', TP: 'plate', KM: 'load', TS: 'ram', BM: 'mix', AG: 'gen' };
+const Drawing = m => `<svg class="mach" viewBox="0 0 200 170" aria-hidden="true"><ellipse cx="98" cy="161" rx="84" ry="6" fill="#06181c" opacity=".35"/>${DRAW[KIND[m.number.slice(0, 2)]]}</svg>`;
+const FAR = `<svg class="far" viewBox="0 0 1400 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1090" cy="210" r="118" fill="#fff0b8"/><circle cx="1090" cy="210" r="168" fill="#fff0b8" opacity=".14"/>
+  <g fill="#2c7a7d"><path d="M0 420h90v-60h70v90h60v-130h80v120h90v-60h120v80h140v-110h60v90h120v-70h90v100h140v-140h70v110h130v-60h140v180H0z"/></g>
+  <g stroke="#2b7d80" stroke-width="7" fill="none"><path d="M820 470V120M740 128h330M820 92 742 128M820 92l248 36M820 92v36M1010 128v90"/></g><path d="M996 218h28v20h-28zM742 128h34v30h-34z" fill="#2b7d80"/>
+  <g fill="#1d6469"><path d="M880 330 1060 268l180 62v230H880z"/><path d="M0 470 200 430l260 40 220-30 200 30 520-20v110H0z"/></g><path d="M930 372h260v120H930z" fill="#0b4a55"/><path d="M930 392h260M930 412h260M930 432h260M930 452h260" stroke="#1d6469" stroke-width="4"/></svg>`;
+
+/* ---------- Generic components: no knowledge of rentals ---------- */
+const Button = ({ label, variant = '', type = 'button', data = '' }) => `<button class="btn ${variant}" type="${type}" ${data}>${label}</button>`;
+const ButtonLink = ({ label, href, variant = '' }) => `<a class="btn ${variant}" href="${href}">${label}</a>`;
+const StatusBadge = ({ tone, label }) => `<span class="badge ${tone}">${label}</span>`;
+const Alert = ({ tone, title, text = '' }) => `<div class="alert ${tone}" role="status"><strong>${title}</strong>${text}</div>`;
+const EmptyState = ({ title, text, action = '', small = false }) => `<div class="empty ${small ? 'small' : ''}">${title ? `<h3>${title}</h3>` : ''}<p>${text}</p>${action}</div>`;
+const FormField = ({ id, label, hint = '', control }) => `<div class="field"><label for="${id}">${label}</label>${control}${hint && `<small>${hint}</small>`}<span class="err" id="${id}-error"></span></div>`;
+const Input = ({ id, type = 'text', value = '', extra = '' }) => `<input id="${id}" name="${id}" type="${type}" value="${esc(value)}" aria-describedby="${id}-error" ${extra}>`;
+const Select = ({ id, value, options }) => `<select id="${id}" name="${id}" aria-describedby="${id}-error">${options.map(o => `<option value="${o.value}" ${String(o.value) === String(value) ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`;
+const FilterTabs = ({ name, value, options }) => `<div class="tabs" role="group" aria-label="${name}">${options.map(o => `<button type="button" data-filter="${o.value}" aria-pressed="${o.value === value}"><b>${o.count}</b>${o.label}</button>`).join('')}</div>`;
+const DataTable = ({ caption, columns, rows, rowClass = () => '' }) => `<table><caption>${caption}</caption><thead><tr>${columns.map(c => `<th scope="col" class="${c.align ?? ''}">${c.header}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr class="${rowClass(r)}">${columns.map(c => `<td class="${c.align ?? ''}">${c.render(r)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const Facts = pairs => `<dl class="facts">${pairs.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+
+/* ---------- Feature components: translate rental meaning into generic ones ---------- */
+const STATUS = { available: ['Vrij', 'success'], rented: ['Verhuurd', 'info'], inspection: ['In keuring', 'warning'] };
+const STATE = { planned: ['Gepland', 'neutral'], running: ['Loopt', 'info'], late: ['Te laat', 'danger-t'], returned: ['Terug', 'success'], cancelled: ['Afgezegd', 'neutral'] };
+const badge = ([label, tone]) => StatusBadge({ label, tone });
+const byName = (a, b) => a.name.localeCompare(b.name, 'nl', { numeric: true }) || a.number.localeCompare(b.number);
+const monday = d => { while (at(d).getUTCDay() !== 1) d = add(d, -1); return d; };
+let flash = '', fresh = 0, boardStart = '', calStart = '';
+const takeFlash = () => { const f = flash; flash = ''; return f; };
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+const Scene = () => {
+  const all = S.machines.map(m => ({ ...m, status: machineStatus(m) })), live = S.reservations.filter(r => !r.cancelled);
+  const free = all.filter(m => m.status.key === 'available').length, out = live.filter(r => r.pickup === S.today).length, back = live.filter(r => r.ret === S.today).length, late = live.filter(isLate).length;
+  return `<section class="scene">${FAR}<div class="wrap"><h1>${plural(free, 'machine staat', 'machines staan')} klaar</h1><p class="lead">${cap(longDay(S.today))}. Er ${out === 1 ? 'gaat' : 'gaan'} er vandaag ${out} weg en er ${back === 1 ? 'komt' : 'komen'} er ${back} terug${late ? `. <strong>${late} ${late === 1 ? 'is' : 'zijn'} te laat</strong>` : ''}. <a href="#terrein">Bekijk de terreinlijst</a></p></div>
+  <div class="bays"><div>${all.map((m, i) => { const { key, r } = m.status; return `<button class="bay" type="button" data-book="${m.id}" style="--i:${i};--s:${({ 'HW-016': 1.1, 'HW-020': 1.2, 'MG-018': 1.07, 'MG-027': 1.15, 'TP-090': .72, 'TP-160': .8, 'TP-400': .9, 'TS-065': .76, 'BM-140': .8, 'AG-006': .74 })[m.number] ?? 1}" aria-label="${esc(m.name)}, ${m.number}, ${STATUS[key][0]}. Afspraak maken">${key === 'rented' ? `<span class="gone ${isLate(r) ? 'late' : ''}">${isLate(r) ? 'Te laat bij' : 'Bij'} ${esc(r.company)}</span>` : (key === 'inspection' ? '<span class="tag">Keuring</span>' : '') + Drawing(m)}<b>${m.number}</b><small>${esc(m.name)}</small></button>`; }).join('')}</div></div></section>`;
+};
+
+const Board = rows => {
+  const days = Array.from({ length: 21 }, (_, i) => add(boardStart, i)), end = days[20], pct = d => (at(d) - at(boardStart)) / 864e5 / 21 * 100;
+  const cls = d => [isWorkday(d) ? '' : 'we', d === S.today ? 'now' : '', d < S.today ? 'past' : ''].join(' ');
+  const bar = r => {
+    const st = stateOf(r), late = st === 'late', last = late ? S.today : r.returned ?? r.ret, stop = late ? last : r.blocked;
+    if (r.pickup > end || stop < boardStart) return '';
+    const from = r.pickup < boardStart ? boardStart : r.pickup, to = stop > end ? end : stop, width = pct(to) - pct(from) + 100 / 21;
+    const check = !late && r.blocked <= end ? 100 / 21 / width * 100 : 0;
+    return `<button type="button" class="bar ${st} ${r.id === fresh ? 'new' : ''}" data-detail="${r.id}" style="left:calc(${pct(from)}% + 2px);width:calc(${width}% - 4px)" aria-label="${esc(r.company)}, ${shortDay(r.pickup)} tot en met ${shortDay(r.ret)}, ${STATE[st][0]}">${last >= boardStart ? `<span>${esc(r.company)}${late ? ', te laat' : ''}</span>` : ''}${check ? `<em style="width:${check}%" title="Keuring">K</em>` : ''}</button>`;
+  };
+  return `<div class="board" tabindex="0" role="region" aria-label="Planbord van drie weken"><div><div class="line hd"><div class="who">${cap(longDay(days[0]))}</div><div class="lane">${days.map(d => `<span class="${cls(d)}">${weekday(d)}<b>${at(d).getUTCDate()}</b></span>`).join('')}</div></div>
+  ${rows.map(m => `<div class="line"><div class="who">${Drawing(m)}<div><strong>${esc(m.name)}</strong><small>${m.number}, ${euro(m.rate)} per dag</small>${badge(STATUS[m.status.key])}</div></div><div class="lane" data-lane="${m.id}">${days.map(d => `<i class="${cls(d)}" data-day="${d}"></i>`).join('')}${S.reservations.filter(r => r.machineId === m.id && !r.cancelled).map(bar).join('')}</div></div>`).join('')}</div></div>
+  <div class="key">${[['Verhuurd', 'var(--petrol)'], ['Gepland', 'var(--sky)'], ['Terug', '#c5d3d2'], ['Te laat', 'var(--danger)'], ['K, keuring', '#ff9b4a']].map(([n, c]) => `<span style="--c:${c}">${n}</span>`).join('')}</div>`;
+};
+
+const machinesPage = () => {
+  const f = S.machineFilter; boardStart ||= monday(S.today);
+  $('main').innerHTML = Scene() + `<section class="wrap block" id="planbord">${takeFlash()}<div class="boardhead"><h2>Planbord</h2><div class="row">${Button({ label: 'Week terug', data: 'data-move="-7"' })}${Button({ label: 'Vandaag', data: 'data-move="0"' })}${Button({ label: 'Week verder', data: 'data-move="7"' })}</div></div><p style="margin-top:8px;color:var(--muted)">Klik op een lege dag om te boeken, of op een balk om de afspraak te zien.</p>
+    <div class="tools"><div id="tabs"></div><div class="search">${FormField({ id: 'machine-search', label: 'Zoek op naam of nummer', control: Input({ id: 'machine-search', type: 'search', value: f.q }) })}</div></div><div id="list"></div></section>`;
+  const draw = () => {
+    const all = S.machines.map(m => ({ ...m, status: machineStatus(m) })).sort(byName);
+    $('tabs').innerHTML = FilterTabs({ name: 'Filter op status', value: f.status, options: [{ value: 'all', label: 'Alle', count: all.length }, ...Object.entries(STATUS).map(([k, [label]]) => ({ value: k, label, count: all.filter(m => m.status.key === k).length }))] });
+    const rows = all.filter(m => (f.status === 'all' || m.status.key === f.status) && (m.name + ' ' + m.number).toLowerCase().includes(f.q.trim().toLowerCase()));
+    const x = document.querySelector('.board')?.scrollLeft ?? 0;
+    $('list').innerHTML = rows.length ? Board(rows) : EmptyState({ title: 'Geen machines gevonden', text: 'Er past niets bij deze zoekterm en dit filter.', action: Button({ label: 'Alles tonen', data: 'data-clear' }) });
+    if (rows.length) document.querySelector('.board').scrollLeft = x;
+  };
+  draw();
+  $('machine-search').oninput = e => { f.q = e.target.value; draw(); };
+  $('main').onclick = e => {
+    const b = e.target.closest('button'), cell = e.target.closest('[data-day]');
+    if (cell && cell.dataset.day >= S.today && isWorkday(cell.dataset.day)) { S.form = { machine: cell.closest('[data-lane]').dataset.lane, pickup: cell.dataset.day }; location.hash = 'nieuw'; }
+    if (!b) return;
+    if (b.dataset.filter) { f.status = b.dataset.filter; draw(); $('tabs').querySelector('[aria-pressed=true]').focus(); }
+    if ('clear' in b.dataset) { f.q = ''; f.status = 'all'; show(); }
+    if (b.dataset.move) { boardStart = +b.dataset.move ? add(boardStart, +b.dataset.move) : monday(S.today); draw(); }
+    if (b.dataset.book) { S.form = { machine: b.dataset.book }; location.hash = 'nieuw'; }
+    if (b.dataset.detail) detailDialog(+b.dataset.detail);
+  };
+  if (fresh) { $('planbord').scrollIntoView(); fresh = 0; }
+};
+
+const validatePeriod = v => {
+  const e = {}, shut = 'In het weekend zijn we dicht. Kies een werkdag.';
+  if (!v.machine) e.machine = 'Kies een machine.';
+  if (!v.pickup) e.pickup = 'Vul de ophaaldag in.'; else if (!isWorkday(v.pickup)) e.pickup = shut; else if (v.pickup < S.today) e.pickup = 'Deze dag is al voorbij.';
+  if (!v.ret) e.ret = 'Vul de terugbrengdag in.'; else if (!isWorkday(v.ret)) e.ret = shut; else if (v.pickup && v.ret < v.pickup) e.ret = 'Terugbrengen kan niet vóór het ophalen.';
+  return e;
+};
+const showErrors = (ids, errors) => ids.forEach(id => { $(id + '-error').textContent = errors[id] ?? ''; $(id).setAttribute('aria-invalid', String(id in errors)); });
+const quote = v => {
+  if (Object.keys(validatePeriod(v)).length) return null;
+  const m = S.machines.find(x => x.id === +v.machine), blocked = nextWorkday(v.ret), paid = paidDays(v.pickup, v.ret);
+  return { m, blocked, paid, total: m.rate * paid.length, clash: findConflict(m.id, v.pickup, blocked) };
+};
+
+const createPage = () => {
+  const v = S.form, ids = ['machine', 'pickup', 'ret', 'company', 'phone'];
+  calStart = monday(v.pickup || S.today);
+  $('main').innerHTML = `<div class="book"><section class="stage" id="stage" aria-live="polite"></section><section class="form"><form id="booking" novalidate>
+    ${FormField({ id: 'machine', label: 'Welke machine?', control: Select({ id: 'machine', value: v.machine ?? '', options: [{ value: '', label: 'Kies een machine' }, ...[...S.machines].sort(byName).map(m => ({ value: m.id, label: `${m.name} (${m.number})` }))] }) })}
+    <div id="cal"></div>
+    <div class="two">${FormField({ id: 'pickup', label: 'Ophaaldag', control: Input({ id: 'pickup', type: 'date', value: v.pickup, extra: `min="${S.today}"` }) })}${FormField({ id: 'ret', label: 'Terugbrengdag', control: Input({ id: 'ret', type: 'date', value: v.ret, extra: `min="${S.today}"` }) })}</div>
+    <div class="two">${FormField({ id: 'company', label: 'Bedrijfsnaam', control: Input({ id: 'company', value: v.company, extra: 'autocomplete="off"' }) })}${FormField({ id: 'phone', label: 'Telefoonnummer', control: Input({ id: 'phone', type: 'tel', value: v.phone, extra: 'autocomplete="off"' }) })}</div>
+    <div class="row">${Button({ label: 'Afspraak opslaan', variant: 'primary big', type: 'submit' })}${ButtonLink({ label: 'Annuleren', href: '#machines', variant: 'quiet' })}</div></form></section></div>`;
+  let shown = null;
+  const draw = () => {
+    const m = S.machines.find(x => x.id === +v.machine), q = quote(v);
+    const text = !m ? '<p class="say">Kies een machine en twee dagen. De prijs staat hier voordat je opslaat.</p>'
+      : !q ? `<div class="price">${euro(m.rate)}</div><p class="say">per dag. Kies de ophaaldag en de terugbrengdag voor het totaal.</p>`
+      : q.clash ? `<div class="bezet">Bezet</div><p class="say">${esc(conflictText(q.clash))}</p>`
+      : `<div class="price" id="total">${euro(q.total)}</div><p class="say">${plural(q.paid.length, 'dag', 'dagen')} × ${euro(m.rate)}. De dag van terugkomst telt niet mee.</p>${Facts([['Keuring', longDay(q.blocked)], ['Weer mee vanaf', longDay(nextWorkday(q.blocked))]])}`;
+    if (shown !== (m?.id ?? 0)) { $('stage').innerHTML = `<div class="air"><h1>${m ? esc(m.name) : 'Nieuwe afspraak'}</h1><div class="pic">${Drawing(m ?? { number: 'MG' })}</div></div><div id="say"></div>`; shown = m?.id ?? 0; }
+    $('say').innerHTML = text;
+    const days = Array.from({ length: 28 }, (_, i) => add(calStart, i));
+    const cell = d => {
+      const busy = m && S.reservations.find(r => r.machineId === m.id && !r.cancelled && d >= r.pickup && d <= lastBlocked(r));
+      const mine = v.pickup && !validatePeriod({ ...v, ret: v.ret || v.pickup, machine: 1 }).pickup && (q ? d >= v.pickup && d <= q.blocked : d === v.pickup);
+      let k = '', t = '';
+      if (!isWorkday(d)) [k, t] = ['shut', 'Dicht'];
+      else if (mine && busy) [k, t] = ['clash', 'Bezet'];
+      else if (busy) [k, t] = ['taken', busy.company];
+      else if (mine) [k, t] = !q || q.paid.includes(d) ? ['paid', !q ? 'Ophalen' : d === v.ret ? 'Betaald, terug' : 'Betaald'] : d === v.ret ? ['back', 'Terug'] : ['check', 'Keuring'];
+      return `<button type="button" class="day ${k}" data-pick="${d}" ${!isWorkday(d) || d < S.today ? 'disabled' : ''} aria-label="${longDay(d)}${t ? ', ' + esc(t) : ''}"><b>${at(d).getUTCDate()}</b><small>${esc(t)}</small></button>`;
+    };
+    $('cal').innerHTML = `<div class="cal"><header>${Button({ label: 'Eerder', data: `data-cal="-14" ${calStart <= monday(S.today) ? 'disabled style="visibility:hidden"' : ''}` })}<strong>${dayMonth(days[0])} t/m ${dayMonth(days[27])}</strong>${Button({ label: 'Later', data: 'data-cal="14"' })}</header><div class="grid7">${['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'].map(d => `<span>${d}</span>`).join('')}${days.map(cell).join('')}</div></div>`;
+  };
+  draw();
+  const changed = () => { showErrors(['pickup', 'ret'].filter(id => v[id]), validatePeriod(v)); showErrors(['machine', ...['pickup', 'ret'].filter(id => !v[id])], {}); draw(); };
+  $('cal').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.cal) { calStart = add(calStart, +b.dataset.cal); return draw(); }
+    const d = b.dataset.pick;
+    if (!v.pickup || v.ret || d < v.pickup) { v.pickup = d; v.ret = ''; } else v.ret = d;
+    $('pickup').value = v.pickup; $('ret').value = v.ret; changed();
+    $('cal').querySelector(`[data-pick="${d}"]`)?.focus({ preventScroll: true });
+  };
+  const form = $('booking');
+  form.oninput = e => {
+    const id = e.target.id; v[id] = e.target.value;
+    if (id === 'company' || id === 'phone') return showErrors([id], {});
+    if (id === 'pickup' && v.pickup >= S.today && (v.pickup < calStart || v.pickup > add(calStart, 27))) calStart = monday(v.pickup);
+    changed();
+  };
+  form.onsubmit = e => {
+    e.preventDefault();
+    const errors = validatePeriod(v), q = quote(v);
+    if (!v.company?.trim()) errors.company = 'Vul de bedrijfsnaam in.';
+    if (!v.phone?.trim()) errors.phone = 'Vul het telefoonnummer in.';
+    if (q?.clash) errors.machine = conflictText(q.clash);
+    showErrors(ids, errors);
+    const first = ids.find(id => id in errors); if (first) return $(first).focus();
+    fresh = S.reservations.length + 1;
+    S.reservations.push({ id: fresh, machineId: q.m.id, company: v.company.trim(), phone: v.phone.trim(), pickup: v.pickup, ret: v.ret, returned: null, blocked: q.blocked, rate: q.m.rate, total: q.total, cancelled: false });
+    flash = Alert({ tone: 'success', title: 'Afspraak opgeslagen', text: `${esc(q.m.name)} voor ${esc(v.company.trim())}, van ${longDay(v.pickup)} tot en met ${longDay(v.ret)}. Totaal ${euro(q.total)}.` });
+    boardStart = monday(v.pickup); S.form = {}; S.machineFilter = { q: '', status: 'all' }; location.hash = 'machines';
+  };
+};
+
+const reservationsPage = () => {
+  const f = S.reservationFilter;
+  $('main').innerHTML = `<section class="crown"><div class="wrap"><h1>Afspraken</h1><p>Ook wat is afgezegd, blijft hier staan.</p></div></section><section class="wrap block" style="padding-top:28px">${takeFlash()}<div class="tools" style="margin-top:0"><div id="tabs"></div><div class="search">${FormField({ id: 'reservation-search', label: 'Zoek op klant, telefoon of machine', control: Input({ id: 'reservation-search', type: 'search', value: f.q }) })}</div></div><div id="list"></div></section>`;
+  const draw = () => {
+    const all = [...S.reservations].sort((a, b) => b.pickup.localeCompare(a.pickup) || b.id - a.id);
+    $('tabs').innerHTML = FilterTabs({ name: 'Filter op stand', value: f.state, options: [{ value: 'all', label: 'Alle', count: all.length }, ...Object.entries(STATE).map(([k, [label]]) => ({ value: k, label, count: all.filter(r => stateOf(r) === k).length }))] });
+    const rows = all.filter(r => (f.state === 'all' || stateOf(r) === f.state) && [r.company, r.phone, machineOf(r).name, machineOf(r).number].join(' ').toLowerCase().includes(f.q.trim().toLowerCase()));
+    $('list').innerHTML = rows.length ? DataTable({ caption: 'Afspraken, nieuwste ophaaldag eerst', rows, rowClass: r => r.cancelled ? 'off' : '', columns: [
+      { header: 'Machine', render: r => `<div class="cell">${Drawing(machineOf(r))}<div><strong>${esc(machineOf(r).name)}</strong><small>${machineOf(r).number}</small></div></div>` },
+      { header: 'Klant', render: r => `<strong>${esc(r.company)}</strong><small>${esc(r.phone)}</small>` },
+      { header: 'Dagen', render: r => `${shortDay(r.pickup)} t/m ${shortDay(r.ret)}${r.returned ? `<small>Echt terug op ${shortDay(r.returned)}</small>` : ''}` },
+      { header: 'Totaal', align: 'end', render: r => `<span class="num">${euro(r.total)}</span>` },
+      { header: 'Stand', render: r => badge(STATE[stateOf(r)]) },
+      { header: 'Actie', align: 'end', render: r => `<div class="acts">${canCancel(r) ? Button({ label: 'Afzeggen', variant: 'quiet', data: `data-cancel="${r.id}"` }) : ''}${canReturn(r) ? Button({ label: 'Terug', data: `data-return="${r.id}"` }) : ''}</div>` },
+    ] }) : EmptyState({ title: 'Geen afspraken gevonden', text: 'Er past niets bij deze zoekterm en dit filter.', action: Button({ label: 'Alles tonen', data: 'data-clear' }) });
+  };
+  draw();
+  $('reservation-search').oninput = e => { f.q = e.target.value; draw(); };
+  $('main').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.filter) { f.state = b.dataset.filter; draw(); $('tabs').querySelector('[aria-pressed=true]').focus(); }
+    if ('clear' in b.dataset) { f.q = ''; f.state = 'all'; show(); }
+    if (b.dataset.cancel) cancelDialog(+b.dataset.cancel);
+    if (b.dataset.return) returnDialog(+b.dataset.return);
+  };
+};
+
+const find = id => S.reservations.find(x => x.id === id);
+const openDialog = (r, title, body, foot, onSubmit) => {
+  const d = $('dialog');
+  d.innerHTML = `<div class="pic">${Drawing(machineOf(r))}</div><form novalidate id="dialog-form"><h2 id="dialog-title">${title}</h2>${body}<div class="foot">${Button({ label: 'Sluiten', variant: 'quiet', data: 'data-close' })}${foot}</div></form>`;
+  d.onclick = e => { const b = e.target.closest('button'); if (e.target === d || (b && 'close' in b.dataset)) d.close(); else if (b?.dataset.cancel) cancelDialog(+b.dataset.cancel); else if (b?.dataset.return) returnDialog(+b.dataset.return); };
+  $('dialog-form').onsubmit = e => { e.preventDefault(); if (!onSubmit || onSubmit() === false) return; d.close(); if (current() === 'afspraken') { show(); scrollTo(0, 0); } else location.hash = 'afspraken'; };
+  if (!d.open) d.showModal();
+};
+const summary = r => Facts([['Klant', esc(r.company)], ['Telefoon', esc(r.phone)], ['Machine', `${esc(machineOf(r).name)}, ${machineOf(r).number}`], ['Dagen', `${shortDay(r.pickup)} t/m ${shortDay(r.ret)}`], ['Totaal', euro(r.total)]]);
+const detailDialog = id => { const r = find(id); openDialog(r, esc(r.company), `<div>${badge(STATE[stateOf(r)])}</div>${summary(r)}`, (canCancel(r) ? Button({ label: 'Afzeggen', data: `data-cancel="${id}"` }) : '') + (canReturn(r) ? Button({ label: 'Machine is terug', variant: 'primary', data: `data-return="${id}"` }) : '')); };
+const cancelDialog = id => {
+  const r = find(id);
+  openDialog(r, 'Afspraak afzeggen?', summary(r) + '<p>De machine is dan weer vrij voor deze dagen. De afspraak blijft zichtbaar als afgezegd. Dit kun je niet terugdraaien.</p>', Button({ label: 'Afspraak afzeggen', variant: 'danger', type: 'submit' }), () => {
+    r.cancelled = true;
+    flash = Alert({ tone: 'success', title: 'Afspraak afgezegd', text: `${esc(machineOf(r).name)} is weer vrij van ${longDay(r.pickup)} tot en met ${longDay(r.ret)}.` });
+  });
+};
+const returnDialog = id => {
+  const r = find(id), day = isWorkday(S.today) ? S.today : step(S.today, -1);
+  openDialog(r, 'Machine is terug', summary(r) + FormField({ id: 'returned', label: 'Op welke dag was hij echt terug?', hint: 'De keuring is de werkdag erna. De prijs verandert niet.', control: Input({ id: 'returned', type: 'date', value: day, extra: `min="${r.pickup}" max="${S.today}"` }) }), Button({ label: 'Terugkomst opslaan', variant: 'primary', type: 'submit' }), () => {
+    const d = $('returned').value;
+    const error = !d ? 'Vul de dag in.' : d > S.today ? 'Deze dag moet nog komen.' : d < r.pickup ? 'Dit is vóór de ophaaldag.' : !isWorkday(d) ? 'In het weekend zijn we dicht. Kies een werkdag.' : '';
+    if (error) { showErrors(['returned'], { returned: error }); $('returned').focus(); return false; }
+    r.returned = d; r.blocked = nextWorkday(d);
+    const next = S.reservations.filter(x => x.id !== r.id && x.machineId === r.machineId && !x.cancelled && !x.returned && x.pickup >= r.pickup && x.pickup <= r.blocked).sort((a, b) => a.pickup.localeCompare(b.pickup))[0];
+    flash = (next ? Alert({ tone: 'warning', title: `Bel ${esc(next.company)}, ${esc(next.phone)}`, text: `Zij zouden deze machine ${longDay(next.pickup)} ophalen, maar dan is de keuring nog niet klaar.` }) : '')
+      + Alert({ tone: 'success', title: 'Terugkomst opgeslagen', text: `${esc(machineOf(r).name)} wordt ${longDay(r.blocked)} gekeurd en kan ${longDay(nextWorkday(r.blocked))} weer mee.` });
+  });
+};
+
+const yardPage = () => {
+  const line = (r, tag = '') => `<li>${Drawing(machineOf(r))}<div><span class="nr">${machineOf(r).number}</span><div>${esc(machineOf(r).name)}</div><div>${esc(r.company)}, <a href="tel:${esc(r.phone.replace(/[^\d+]/g, ''))}">${esc(r.phone)}</a></div>${tag}</div></li>`;
+  const live = S.reservations.filter(r => !r.cancelled).sort((a, b) => machineOf(a).number.localeCompare(machineOf(b).number));
+  const out = live.filter(r => r.pickup === S.today), back = live.filter(r => r.ret === S.today), late = live.filter(isLate);
+  const outTag = r => { const b = live.find(x => x.id !== r.id && x.machineId === r.machineId && x.pickup < r.pickup && (!x.returned || x.blocked >= S.today)); return b ? StatusBadge({ tone: 'danger-t', label: b.returned ? 'Nog in keuring' : 'Nog niet terug' }) : ''; };
+  const section = (cls, title, rows, tag, none) => `<section class="${cls}"><h2>${title}<span>${rows.length}</span></h2>${rows.length ? `<ul class="jobs">${rows.map(r => line(r, tag(r))).join('')}</ul>` : EmptyState({ text: none, small: true })}</section>`;
+  $('main').innerHTML = `<div class="yardpage"><div class="wrap"><h1>${cap(longDay(S.today))}</h1><p class="lead">Wat gaat er vandaag weg en wat komt er terug.</p>${isWorkday(S.today) ? '' : Alert({ tone: 'neutral', title: 'Het is weekend', text: 'We zijn dicht. Er wordt niets opgehaald of teruggebracht.' })}
+    ${late.length ? section('late', 'Te laat', late, r => StatusBadge({ tone: 'danger-t', label: `Verwacht ${shortDay(r.ret)}` })) : ''}<div class="lanes">${section('go', 'Gaat weg', out, outTag, 'Vandaag gaat er niets weg.')}${section('come', 'Komt terug', back, r => r.returned ? StatusBadge({ tone: 'success', label: 'Terug' }) : '', 'Vandaag komt er niets terug.')}</div></div></div>`;
+};
+
+const cataloguePage = () => {
+  const item = (name, use, html, wide = false) => `<article class="${wide ? 'wide' : ''}"><h3>${name}</h3><p>${use}</p>${html}</article>`;
+  const day = (n, k, t) => `<div class="day ${k}"><b>${n}</b><small>${t}</small></div>`;
+  $('main').innerHTML = `<section class="crown"><div class="wrap"><h1>Componenten</h1><p>Alle schermen bestaan uit deze bouwstenen. Behalve de tekeningen weet geen ervan iets van verhuur.</p></div></section><section class="wrap block"><div class="cat">`
+    + item('Tekeningen', 'Eén per soort machine, getekend in code. Scherp op elk formaat.', `<div class="kinds">${Object.keys(KIND).map(k => Drawing({ number: k })).join('')}</div>`, true)
+    + item('Kleuren', 'Petrol is Van Dijk, geel is de machine en de belangrijkste actie.', `<div class="sw">${[['--petrol', 'Petrol', 1], ['--asphalt', 'Asfalt', 1], ['--sky', 'Lucht'], ['--yellow', 'Machinegeel'], ['--mist', 'Mist'], ['--danger-bg', 'Te laat'], ['--warning-bg', 'Keuring'], ['--success-bg', 'Vrij']].map(([v, n, d]) => `<div style="background:var(${v});${d ? 'color:#fff' : ''}">${n}</div>`).join('')}</div>`, true)
+    + item('Button', 'Geel is de belangrijkste actie. Rood alleen als iets niet terug te draaien is.', `<div class="row">${Button({ label: 'Hoofdactie', variant: 'primary' })}${Button({ label: 'Gewoon' })}${Button({ label: 'Rustig', variant: 'quiet' })}${Button({ label: 'Definitief', variant: 'danger' })}</div>`)
+    + item('StatusBadge', 'Altijd tekst, nooit alleen kleur.', `<div class="row">${[['Goed', 'success'], ['Bezig', 'info'], ['Let op', 'warning'], ['Fout', 'danger-t'], ['Neutraal', 'neutral']].map(badge).join('')}</div>`)
+    + item('FormField', 'Label, uitleg, veld en fout horen bij elkaar.', FormField({ id: 'demo-text', label: 'Label', hint: 'Korte uitleg als die nodig is.', control: Input({ id: 'demo-text', value: 'Ingevulde waarde' }) }))
+    + item('FormField met een fout', 'De fout zegt wat er mis is en wat je kunt doen.', FormField({ id: 'demo-error', label: 'Label', control: Input({ id: 'demo-error' }) }))
+    + item('FilterTabs', 'Snel filteren, met het aantal erbij.', FilterTabs({ name: 'Voorbeeldfilter', value: 'a', options: [{ value: 'a', label: 'Alle', count: 12 }, { value: 'b', label: 'Eerste', count: 8 }, { value: 'c', label: 'Tweede', count: 4 }] }))
+    + item('Alert', 'Vertelt wat er net gebeurde.', Alert({ tone: 'success', title: 'Opgeslagen', text: 'Wat er is vastgelegd.' }))
+    + item('RangeCalendar', 'Twee dagen kiezen en meteen zien wat elke dag betekent.', `<div class="grid7">${day(7, 'paid', 'Betaald') + day(8, 'paid', 'Betaald') + day(9, 'shut', 'Dicht') + day(10, 'shut', 'Dicht') + day(11, 'back', 'Terug') + day(12, 'check', 'Keuring') + day(13, 'taken', 'Bezet')}</div>`, true)
+    + `</div></section>`;
+  showErrors(['demo-error'], { 'demo-error': 'Vul dit veld in.' });
+};
+
+/* ---------- Navigation ---------- */
+const PAGES = { machines: ['Machines', machinesPage], afspraken: ['Afspraken', reservationsPage], terrein: ['Terrein', yardPage], nieuw: ['Nieuwe afspraak', createPage], componenten: ['Componenten', cataloguePage] };
+const current = () => PAGES[location.hash.slice(1)] ? location.hash.slice(1) : 'machines';
+const show = () => {
+  const page = current();
+  $('nav').innerHTML = ['machines', 'afspraken', 'terrein'].map(p => `<a href="#${p}" ${p === page ? 'aria-current="page"' : ''}>${PAGES[p][0]}</a>`).join('');
+  $('today').value = S.today; $('main').onclick = null; PAGES[page][1]();
+};
+const start = data => {
+  S = data?.state ?? seed(); show();
+  addEventListener('hashchange', () => { if ($('dialog').open) $('dialog').close(); if (current() !== 'nieuw') S.form = {}; scrollTo(0, 0); show(); $('main').focus({ preventScroll: true }); });
+  $('today').onchange = e => { if (e.target.value) { S.today = e.target.value; boardStart = ''; show(); } };
+  $('reset').onclick = () => { S = seed(); flash = ''; boardStart = ''; show(); scrollTo(0, 0); };
+};
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ state: S }));
+if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>

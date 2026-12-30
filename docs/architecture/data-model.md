@@ -15,6 +15,7 @@ erDiagram
         bigint id PK
         varchar name
         varchar number UK
+        varchar kind
         integer daily_rate_cents
         timestamptz created_at
         timestamptz updated_at
@@ -39,6 +40,7 @@ erDiagram
 Een bedrijfskolom mag alleen leeg zijn als dat in het diagram staat. De tabellen van Laravel zelf staan er niet in.
 
 - `daily_rate_cents` staat bewust twee keer. Bij de machine is het de prijs van nu, bij de afspraak de prijs die is afgesproken. [ADR 0005](./decisions/0005-agreed-price-on-reservation.md)
+- `kind` bepaalt alleen de tekening: `boom_lift`, `scissor_lift`, `mini_excavator`, `plate_compactor`, `wheel_loader`, `rammer`, `concrete_mixer` of `generator`. In PHP is dit een enum. Er hangt geen bedrijfsregel aan.
 - `blocked_until` is te berekenen, maar we slaan hem op. De database heeft hem nodig om overlap te weigeren.
 - Status en stand hebben geen kolom. [ADR 0006](./decisions/0006-computed-status.md)
 - Er is geen klantentabel. Die is een vervolgstap, zie [scope](../product/vision-and-scope.md#buiten-versie-1).
@@ -50,6 +52,7 @@ Een bedrijfskolom mag alleen leeg zijn als dat in het diagram staat. De tabellen
 | Geen overlap per machine | `reservations_no_overlap`, zie hieronder |
 | Machine bestaat en verdwijnt niet zolang er afspraken zijn | Foreign key met `ON DELETE RESTRICT` |
 | Uniek machinenummer | `UNIQUE` op `number` |
+| Alleen bekende soorten | `CHECK` op `kind` |
 | Verplichte tekst is niet leeg | `NOT NULL` en `CHECK (btrim(kolom) <> '')` |
 | Bedragen zijn hoger dan nul | `CHECK` op de kolommen in centen |
 | Terug op of na ophalen, afgesproken én echt | `CHECK` op `return_on` en `returned_on` |
