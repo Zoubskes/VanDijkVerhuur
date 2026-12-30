@@ -3,7 +3,7 @@
 We testen gedrag op de laag die het bepaalt. Een test hoort te falen wanneer het gedrag breekt, en niet wanneer alleen de implementatie verandert.
 
 ::: info Status
-De tests en commando's volgen vanaf fase 5 van de [roadmap](../product/roadmap.md).
+Het fundament is getest. De verplichte gevallen hieronder volgen per feature in fase 6 van de [roadmap](../product/roadmap.md).
 :::
 
 ## Soorten tests
@@ -51,11 +51,15 @@ Maandag is 4 januari 2027. De regels zelf staan bij de [bedrijfsregels](../produ
 ## Controles
 
 ```powershell
-php artisan test
-vendor\bin\pint --test
-vendor\bin\phpstan analyse
-npm run types:check
+docker compose up -d --wait
 npm run build
+php artisan test
+php vendor\bin\pint --test
+php vendor\bin\phpstan analyse --memory-limit=1G
+npm run check
+npm run types:check
 ```
+
+`npm run build` gaat vooraf, omdat die de getypeerde routes maakt en de paginatest de build nodig heeft. `npm run check` controleert opmaak en codefouten in de frontend. `npm run check:fix` en `php vendor\bin\pint` herstellen wat automatisch kan.
 
 Draai tijdens het bouwen de tests van het onderdeel. Draai alles vóór een demo.

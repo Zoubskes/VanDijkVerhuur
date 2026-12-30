@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+/* The documentation is a separate site. Its text should not add classes here. */
+@source not '../../docs';
+
+/* Values and meaning are described in DESIGN.md. */
+@theme {
+    --color-*: initial;
+    --color-white: #ffffff;
+    --color-petrol: #0b4a55;
+    --color-deep: #0a2e35;
+    --color-asphalt: #12393f;
+    --color-sky: #4fb0ab;
+    --color-mist: #e4f0ee;
+    --color-yellow: #ffc914;
+    --color-inspection: #ff9b4a;
+    --color-ink: #0c2226;
+    --color-muted: #4a6166;
+    --color-edge: #76898c;
+    --color-hair: #d3dedd;
+
+    --color-success: #0f5f3a;
+    --color-success-surface: #d3f1de;
+    --color-info: #0b4a55;
+    --color-info-surface: #cfe9ea;
+    --color-warning: #7d3a00;
+    --color-warning-surface: #ffe0c2;
+    --color-danger: #a8171b;
+    --color-danger-surface: #ffdcd8;
+    --color-neutral: #40565a;
+    --color-neutral-surface: #e5ebea;
+
+    --font-sans: 'Instrument Sans', 'Segoe UI', sans-serif;
+    --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+}
+
+@layer base {
+    body {
+        color: var(--color-ink);
+        background: var(--color-white);
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-display);
+        font-weight: 900;
+        line-height: 0.94;
+        text-wrap: balance;
+    }
+
+    h1 {
+        font-size: clamp(46px, 8vw, 104px);
+    }
+
+    h2 {
+        font-size: clamp(32px, 4vw, 48px);
+    }
+
+    h3 {
+        font-size: 25px;
+    }
+}
