@@ -48,6 +48,21 @@
     --text-xs: 13px;
 
     --animate-highlight: highlight 1s 3;
+    --animate-park: park 0.55s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+    --animate-sway: sway 6s ease-in-out infinite alternate;
+
+    /* Machines drive into their bay and slowly move their arm. */
+    @keyframes park {
+        from {
+            transform: translateX(70px);
+        }
+    }
+
+    @keyframes sway {
+        to {
+            transform: rotate(-5deg);
+        }
+    }
 
     @keyframes highlight {
         50% {
@@ -57,6 +72,15 @@
 
     --font-sans: 'Instrument Sans', 'Segoe UI', sans-serif;
     --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+}
+
+/* The sky above the yard, dark enough at the top for white text. */
+@utility sky-gradient {
+    background-image: linear-gradient(
+        var(--color-petrol),
+        #236f73 60%,
+        var(--color-sky)
+    );
 }
 
 /* Every page uses the same width and side margin. */

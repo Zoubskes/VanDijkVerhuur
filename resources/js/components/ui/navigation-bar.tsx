@@ -33,7 +33,7 @@ export function NavigationBar({
         <div className="flex flex-wrap items-center gap-1.5 rounded-bar bg-white p-1.5 text-ink shadow-bar">
             <Link
                 href={brandHref}
-                className="mr-auto flex min-h-11.5 items-center px-3.5 font-display text-2xl leading-none font-black whitespace-nowrap"
+                className="mr-auto flex min-h-11.5 items-center px-2 font-display text-xl leading-none font-black whitespace-nowrap md:px-3.5 md:text-2xl"
             >
                 {brand}
             </Link>

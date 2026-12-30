@@ -1,0 +1,2 @@
+let s=fs.readFileSync(__dirname+'/f.cjs','utf8');const i=s.indexOf('// ---- drawings');
+s=s.slice(0,s.indexOf('\n')+1)+'let f;\n'+s.slice(i).replace("if(x.includes('${'))","if(/\\$\\{(?!level)/.test(x))");fs.writeFileSync(__dirname+'/f2.cjs',s);
