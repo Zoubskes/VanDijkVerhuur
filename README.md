@@ -1,0 +1,27 @@
+# Van Dijk Verhuur
+
+Verhuurplanning voor bouwmaterieel. Vervangt de planning in Excel en voorkomt dat twee klanten dezelfde machine krijgen.
+
+**Stack:** Laravel, Inertia, React, TypeScript, Tailwind en PostgreSQL.
+
+**Status:** fundament. De basisdocumentatie staat, de applicatie volgt. Zie de [roadmap](docs/product/roadmap.md).
+
+## Begin hier
+
+| Ik wil | Lees |
+| --- | --- |
+| Weten wat we bouwen en voor wie | [Visie en scope](docs/product/vision-and-scope.md) |
+| De regels van de verhuur begrijpen | [Bedrijfsregels](docs/product/business-rules.md) |
+| Weten hoe ver we zijn | [Roadmap en status](docs/product/roadmap.md) |
+| Code schrijven of reviewen | [Conventies](CONVENTIONS.md) |
+
+## Documentatie als site bekijken
+
+Vereist Node.js 22.
+
+```powershell
+npm --prefix docs ci
+npm --prefix docs run dev
+```
+
+Open daarna <http://127.0.0.1:4176/>.
