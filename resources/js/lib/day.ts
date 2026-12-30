@@ -17,6 +17,11 @@ const longFormat = formatter({
     day: 'numeric',
     month: 'long',
 });
+const shortWeekdayFormat = formatter({
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+});
 const shortFormat = formatter({ day: 'numeric', month: 'short' });
 
 /** 4 */
@@ -27,6 +32,10 @@ export const formatWeekday = (day: Day) => weekdayFormat.format(toDate(day));
 
 /** maandag 4 januari */
 export const formatLongDay = (day: Day) => longFormat.format(toDate(day));
+
+/** ma 4 jan */
+export const formatShortDay = (day: Day) =>
+    shortWeekdayFormat.format(toDate(day));
 
 /** 28 dec – 24 jan */
 export const formatDayRange = (first: Day, last: Day) =>

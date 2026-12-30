@@ -27,9 +27,9 @@ Een klant ziet ervan af. De machine moet meteen weer vrij zijn, maar de afspraak
 
 ## Acceptatiecriteria
 
-- [ ] Na afzeggen kan een andere klant dezelfde machine op dezelfde dagen krijgen.
-- [ ] De afgezegde afspraak blijft zichtbaar met klant, dagen en bedrag.
-- [ ] Afzeggen op de ophaaldag kan, de dag erna niet meer.
-- [ ] Afzeggen na terugkomst wordt geweigerd.
-- [ ] Twee keer afzeggen verandert het eerste moment van afzeggen niet.
-- [ ] Er gebeurt niets voordat Henk bevestigt.
+- [x] Na afzeggen kan een andere klant dezelfde machine op dezelfde dagen krijgen.
+- [x] De afgezegde afspraak blijft zichtbaar met klant, dagen en bedrag.
+- [x] Afzeggen op de ophaaldag kan, de dag erna niet meer.
+- [x] Afzeggen na terugkomst wordt geweigerd.
+- [x] Twee keer afzeggen verandert het eerste moment van afzeggen niet.
+- [x] Er gebeurt niets voordat Henk bevestigt.

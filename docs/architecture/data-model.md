@@ -2,10 +2,6 @@
 
 Twee tabellen: machines en afspraken. De betekenis van elke kolom staat bij de [begrippen](../product/glossary.md).
 
-::: info Status
-Dit is het ontwerp. De migraties volgen in fase 6 van de [roadmap](../product/roadmap.md). De constraints zijn vooraf uitgeprobeerd op PostgreSQL 18.
-:::
-
 ## Tabellen
 
 ```mermaid

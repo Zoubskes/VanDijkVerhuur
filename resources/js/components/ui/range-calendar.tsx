@@ -154,7 +154,7 @@ export function RangeCalendar({
                 <CalendarStepButton step={previous} />
                 <p
                     aria-live="polite"
-                    className="text-center font-display text-2xl leading-none font-black"
+                    className="text-center font-display text-lg leading-none font-black md:text-2xl"
                 >
                     {formatDayRange(days[0].date, days[days.length - 1].date)}
                 </p>

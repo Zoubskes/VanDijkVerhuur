@@ -99,6 +99,8 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            // Otherwise PostgreSQL reads our local times as UTC.
+            'timezone' => 'Europe/Amsterdam',
         ],
 
         'sqlsrv' => [

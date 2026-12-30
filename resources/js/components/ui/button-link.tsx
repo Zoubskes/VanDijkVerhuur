@@ -11,6 +11,10 @@ type ButtonLinkProps = {
     href: NonNullable<InertiaLinkProps['href']>;
     variant?: ButtonVariant;
     size?: ButtonSize;
+    /** For a link to the same page with another filter: do not jump to the top. */
+    preserveScroll?: boolean;
+    /** Keeps the focus and what was typed, for a link to the same page. */
+    preserveState?: boolean;
 };
 
 /**
@@ -21,9 +25,16 @@ export function ButtonLink({
     href,
     variant = 'secondary',
     size = 'normal',
+    preserveScroll = false,
+    preserveState = false,
 }: ButtonLinkProps) {
     return (
-        <Link href={href} className={buttonClasses(variant, size)}>
+        <Link
+            href={href}
+            preserveScroll={preserveScroll}
+            preserveState={preserveState}
+            className={buttonClasses(variant, size)}
+        >
             {children}
         </Link>
     );

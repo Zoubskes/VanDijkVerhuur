@@ -36,9 +36,9 @@ Welke afspraken waar staan, volgt uit de [bedrijfsregels](../product/business-ru
 
 ## Acceptatiecriteria
 
-- [ ] Een afspraak met ophaaldag vandaag staat bij "Gaat vandaag weg".
-- [ ] Een afspraak met terugbrengdag vandaag staat bij "Komt vandaag terug".
-- [ ] Een machine die te laat is, staat elke dag op de lijst tot de terugkomst is vastgelegd.
-- [ ] Een afgezegde afspraak staat niet op de lijst.
-- [ ] Een machine die weg moet maar nog niet beschikbaar is, heeft een waarschuwing.
-- [ ] De lijst is zonder horizontaal scrollen te lezen op een scherm van 360 px breed.
+- [x] Een afspraak met ophaaldag vandaag staat bij "Gaat vandaag weg".
+- [x] Een afspraak met terugbrengdag vandaag staat bij "Komt vandaag terug".
+- [x] Een machine die te laat is, staat elke dag op de lijst tot de terugkomst is vastgelegd.
+- [x] Een afgezegde afspraak staat niet op de lijst.
+- [x] Een machine die weg moet maar nog niet beschikbaar is, heeft een waarschuwing.
+- [x] De lijst is zonder horizontaal scrollen te lezen op een scherm van 360 px breed.
