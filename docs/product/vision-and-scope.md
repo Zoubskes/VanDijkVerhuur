@@ -21,11 +21,12 @@ De huurder gebruikt de applicatie niet zelf.
 | Afspraak maken | Machine, ophaaldag, terugbrengdag, bedrijfsnaam en telefoonnummer |
 | Prijs vooraf | Het bedrag staat in beeld vóór het opslaan |
 | Bezet | Tonen welke klant de machine heeft en op welke dagen |
+| Afspraken bekijken | Alle afspraken terugvinden, ook afgezegde |
 | Afzeggen | Machine komt vrij, afspraak blijft zichtbaar |
 | Terugkomst | Afvinken met de dag waarop de machine echt terug was |
 | Terreinlijst | Wat gaat er vandaag weg en wat komt er terug |
 
-De precieze werking staat in de [bedrijfsregels](./business-rules.md).
+De regels staan in de [bedrijfsregels](./business-rules.md), het verloop per scherm in de [use cases](../use-cases/index.md).
 
 ## Volgorde bij tijdgebrek
 
@@ -34,7 +35,7 @@ De opdracht vraagt een werkende eerste versie, geen compleet product. Loopt het 
 1. Afspraak maken, zonder dubbele verhuur
 2. Prijs vooraf
 3. Machineoverzicht met status
-4. Afzeggen en terugkomst
+4. Afspraken bekijken, afzeggen en terugkomst
 5. Terreinlijst
 
 ## Buiten versie 1
@@ -45,6 +46,7 @@ De opdracht vraagt een werkende eerste versie, geen compleet product. Loopt het 
 | Klantenbestand | Bedrijfsnaam en telefoonnummer bij de afspraak zijn genoeg om te starten |
 | Alternatieve machine voorstellen | Henk doet dit nu zelf op basis van het overzicht |
 | Machines beheren op het scherm | De machines komen in versie 1 uit voorbeelddata |
+| Afspraak of terugkomst wijzigen | Niet gevraagd. Een geplande afspraak kan Henk afzeggen en opnieuw vastleggen |
 | Feestdagen | De klant noemt alleen het weekend |
 | Facturen | Niet gevraagd |
 

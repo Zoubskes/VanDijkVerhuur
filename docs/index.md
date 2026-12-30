@@ -19,6 +19,9 @@ features:
   - title: Bedrijfsregels
     details: Bezetting, keuring, weekend, prijs en status, met voorbeelden op echte datums.
     link: /product/business-rules
+  - title: Use cases
+    details: Wat Henk en het terrein willen bereiken, wat kan misgaan en wanneer het af is.
+    link: /use-cases/
   - title: Ontwikkelen
     details: Richtlijnen voor backend, frontend, generieke componenten en tests.
     link: /development/workflow

@@ -12,6 +12,7 @@ Verhuurplanning voor bouwmaterieel. Vervangt de planning in Excel en voorkomt da
 | --- | --- |
 | Weten wat we bouwen en voor wie | [Visie en scope](docs/product/vision-and-scope.md) |
 | De regels van de verhuur begrijpen | [Bedrijfsregels](docs/product/business-rules.md) |
+| Weten wat een gebruiker kan doen | [Use cases](docs/use-cases/index.md) |
 | Weten hoe ver we zijn | [Roadmap en status](docs/product/roadmap.md) |
 | Code schrijven of reviewen | [Conventies](CONVENTIONS.md) |
 

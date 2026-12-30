@@ -7,7 +7,7 @@ De documentatie staat naast de code, zodat één wijziging beide kan aanpassen. 
 | Informatie | Plaats |
 | --- | --- |
 | Doel, scope, bedrijfsregels en planning | `docs/product/` |
-| Gedrag voor de gebruiker | `docs/use-cases/` (fase 2) |
+| Gedrag voor de gebruiker | `docs/use-cases/` |
 | Structuur en grenzen | `docs/architecture/` (fase 3) |
 | Reden van een blijvende keuze | `docs/architecture/decisions/` (fase 3) |
 | Kleur, typografie en vorm | `DESIGN.md` in de hoofdmap (fase 4) |

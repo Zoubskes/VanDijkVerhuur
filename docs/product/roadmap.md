@@ -4,8 +4,8 @@ We bouwen in deze volgorde, omdat elke fase de invoer levert voor de volgende. E
 
 | Fase | Wat | Status | Af wanneer |
 | --- | --- | --- | --- |
-| 1. Fundament | Visie, bedrijfsregels, begrippen en richtlijnen | Ter beoordeling | De eigenaar akkoord is en de site bouwt |
-| 2. Use cases | Overzicht, afspraak maken, afzeggen, terugkomst en terreinlijst | Gepland | Elke use case acceptatiecriteria heeft |
+| 1. Fundament | Visie, bedrijfsregels, begrippen en richtlijnen | Af | De eigenaar akkoord is en de site bouwt |
+| 2. Use cases | [Machines, afspraak maken, afspraken bekijken, afzeggen, terugkomst en terreinlijst](../use-cases/index.md) | Ter beoordeling | Elke use case acceptatiecriteria heeft |
 | 3. Technische analyse | Lagen, datamodel, classes, flows en ADR's | Gepland | Elke use case op het model past |
 | 4. Design | Klikbaar prototype en `DESIGN.md` | Gepland | De eigenaar het ontwerp heeft goedgekeurd |
 | 5. Laravel-fundament | Installatie, PostgreSQL, testdatabase en generieke componenten | Gepland | Een lege pagina werkt en alle controles slagen |
