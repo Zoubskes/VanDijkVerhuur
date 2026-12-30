@@ -8,8 +8,8 @@ De documentatie staat naast de code, zodat één wijziging beide kan aanpassen. 
 | --- | --- |
 | Doel, scope, bedrijfsregels en planning | `docs/product/` |
 | Gedrag voor de gebruiker | `docs/use-cases/` |
-| Structuur en grenzen | `docs/architecture/` (fase 3) |
-| Reden van een blijvende keuze | `docs/architecture/decisions/` (fase 3) |
+| Structuur en grenzen | `docs/architecture/` |
+| Reden van een blijvende keuze | `docs/architecture/decisions/` |
 | Kleur, typografie en vorm | `DESIGN.md` in de hoofdmap (fase 4) |
 | Regels voor het schrijven van code | `docs/development/` |
 

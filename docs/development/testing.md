@@ -37,6 +37,7 @@ Maandag is 4 januari 2027. De regels zelf staan bij de [bedrijfsregels](../produ
 | Dagprijs stijgt na de afspraak | Afgesproken bedrag blijft gelijk |
 | Afgezegde afspraak | Machine vrij, afspraak nog zichtbaar |
 | Later terug dan afgesproken | Keuringsdag schuift mee, ook als de volgende afspraak al begint |
+| Afzeggen op de ophaaldag, en een dag later | Eerst toegestaan, daarna geweigerd |
 | Te laat en nog niet terug | Machine blijft verhuurd en staat op de terreinlijst |
 
 ## Schrijven

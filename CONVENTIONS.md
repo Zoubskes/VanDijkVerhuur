@@ -6,6 +6,7 @@ Startpunt voor iedereen die code schrijft of reviewt. Deze pagina bevat de korte
 | --- | --- |
 | Bezetting, keuring, prijs of status | [Bedrijfsregels](docs/product/business-rules.md) |
 | Gedrag van een scherm | [Use cases](docs/use-cases/index.md) |
+| Classes, routes en tabellen | [Classes en flows](docs/architecture/application-design.md) en [datamodel](docs/architecture/data-model.md) |
 | Namen in code en scherm | [Begrippen](docs/product/glossary.md) |
 | Controllers, services, query's, repositories | [Backendrichtlijnen](docs/development/backend-guidelines.md) |
 | Pagina's en state | [Frontendrichtlijnen](docs/development/frontend-guidelines.md) |

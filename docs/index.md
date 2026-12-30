@@ -22,6 +22,9 @@ features:
   - title: Use cases
     details: Wat Henk en het terrein willen bereiken, wat kan misgaan en wanneer het af is.
     link: /use-cases/
+  - title: Architectuur
+    details: De lagen, het datamodel, de classes per use case en de besluiten erachter.
+    link: /architecture/
   - title: Ontwikkelen
     details: Richtlijnen voor backend, frontend, generieke componenten en tests.
     link: /development/workflow

@@ -1,0 +1,14 @@
+/* Class diagrams shrink until they are unreadable, so they get a minimum width and scroll inside the page. */
+.vp-doc .mermaid {
+  overflow-x: auto;
+}
+
+.vp-doc .mermaid svg.classDiagram {
+  min-width: 1200px;
+}
+
+/* Mermaid measures labels with its own line height. The larger one VitePress sets on paragraphs would clip them. */
+.vp-doc .mermaid foreignObject p {
+  margin: 0;
+  line-height: 1.5;
+}

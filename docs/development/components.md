@@ -51,6 +51,7 @@ export function MachineStatusBadge({ status }: MachineStatusBadgeProps) {
 | `StatusBadge` | Status met tekst en kleur | Machinestatus |
 | `Alert` | Melding op de pagina | Machine bezet, opgeslagen |
 | `Dialog` | Venster voor een korte taak of bevestiging | Afzeggen, terugkomst |
+| `Pagination` | Bladeren door een lange lijst | Afspraken |
 | `EmptyState` | Uitleg als er niets is | Lege terreinlijst |
 
 We bouwen alleen wat een scherm nodig heeft.
