@@ -3,7 +3,7 @@
 De hele interface bestaat uit generieke componenten. Een knop, veld of tabel wordt één keer gemaakt en overal hergebruikt. Een wijziging in uiterlijk of toegankelijkheid hoeft dan maar op één plek.
 
 ::: info Status
-Dit is het ontwerp. De componenten worden gebouwd in fase 5 van de [roadmap](../product/roadmap.md). Het uiterlijk staat bij [Design](../design/index.md).
+Start de applicatie en open `/componenten` om ze te bekijken. Die pagina bestaat alleen lokaal. Het uiterlijk staat bij [Design](../design/index.md).
 :::
 
 ## De regel
@@ -41,6 +41,7 @@ export function MachineStatusBadge({ status }: MachineStatusBadgeProps) {
 
 | Component | Waarvoor | Gebruikt bij |
 | --- | --- | --- |
+| `NavigationBar` | Merknaam, hoofdmenu en belangrijkste actie | `AppLayout` |
 | `Button` | Een actie, met varianten en een bezig-staat | Opslaan, afzeggen |
 | `ButtonLink` | Een link die eruitziet als een knop | Nieuwe afspraak |
 | `PageHeader` | Gekleurde paginakop met titel | Afspraken, terreinlijst |
@@ -49,9 +50,10 @@ export function MachineStatusBadge({ status }: MachineStatusBadgeProps) {
 | `SelectInput` | Keuze uit een lijst | Machine kiezen |
 | `DateInput` | Een dag kiezen, met het datumveld van de browser | Ophalen, terugbrengen |
 | `DataTable` | Rijen en kolommen met lege staat | Machines, afspraken |
-| `FilterTabs` | Snel filteren, met het aantal per keuze | Machines, afspraken |
+| `FilterTabs` | Snel filteren met links, zodat het filter in de URL staat. Met het aantal per keuze | Machines, afspraken |
 | `RangeCalendar` | Twee dagen kiezen en per dag tonen wat die betekent | Afspraak maken |
 | `TimelineBoard` | Rijen met balken over een aantal dagen | Planbord |
+| `Legend` | Kleuren uitleggen waar geen ruimte is voor tekst | `RangeCalendar`, `TimelineBoard` |
 | `StatusBadge` | Status met tekst en kleur | Machinestatus |
 | `Alert` | Melding op de pagina | Machine bezet, opgeslagen |
 | `Dialog` | Venster voor een korte taak of bevestiging | Afzeggen, terugkomst |
@@ -59,6 +61,16 @@ export function MachineStatusBadge({ status }: MachineStatusBadgeProps) {
 | `EmptyState` | Uitleg als er niets is | Lege terreinlijst |
 
 We bouwen alleen wat een scherm nodig heeft.
+
+## Een veld in een formulier
+
+`FormField` koppelt label, uitleg en fout aan het veld en geeft de eigenschappen daarvoor door. Zo kan niemand die koppeling vergeten:
+
+```tsx
+<FormField label="Bedrijfsnaam" error={errors.companyName}>
+    {(control) => <TextInput {...control} value={companyName} onValueChange={setCompanyName} />}
+</FormField>
+```
 
 ## Een generieke tabel
 
@@ -78,8 +90,27 @@ type DataTableProps<Row> = {
     rows: Row[];
     getRowKey: (row: Row) => string | number;
     emptyState: ReactNode;
+    isRowMuted?: (row: Row) => boolean;
 };
 ```
+
+## Kalender en planbord
+
+`RangeCalendar` en `TimelineBoard` weten niet wat een keuring of een klant is. Ze krijgen per dag of balk een toon en een tekst, en plaatsen die alleen. De server bepaalt de betekenis, zie [ADR 0008](../architecture/decisions/0008-own-calendar-and-planning-board.md).
+
+| Verhuur | `RangeCalendar` | `TimelineBoard` |
+| --- | --- | --- |
+| Betaalde dag | `included` | |
+| Terugbrengdag | `boundary` | |
+| Keuring | `attention` | `closing` |
+| Weekend | `closed` | `isClosed` |
+| Bezet door een ander | `unavailable` | |
+| Botst met de keuze | `conflict` | |
+| Afspraak loopt, gepland, terug of te laat | | `active`, `upcoming`, `finished`, `problem` |
+
+- **Kalender met het toetsenbord:** Tab gaat naar de kalender, pijltjes naar een andere dag, Home en End naar het begin en eind van de week, Enter kiest.
+- **Planbord met het toetsenbord:** Tab gaat langs de balken. Klikken op een lege dag kan alleen met de muis, dus een pagina biedt die actie ook ergens anders aan.
+- **Overlap:** balken die elkaar raken, komen onder elkaar te staan.
 
 ## Eisen aan een generieke component
 

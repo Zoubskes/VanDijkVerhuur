@@ -4,7 +4,27 @@ Verhuurplanning voor bouwmaterieel. Vervangt de planning in Excel en voorkomt da
 
 **Stack:** Laravel, Inertia, React, TypeScript, Tailwind en PostgreSQL.
 
-**Status:** ontwerp. De documentatie, technische analyse en het design staan, de applicatie volgt. Zie de [roadmap](docs/product/roadmap.md).
+**Status:** het Laravel-fundament en de generieke componenten staan. De schermen van de verhuur volgen. Zie de [roadmap](docs/product/roadmap.md).
+
+## Starten
+
+Vereist PHP 8.4 of nieuwer met `pdo_pgsql`, Composer, Node.js 22.18 of nieuwer en Docker.
+
+```powershell
+Copy-Item .env.example .env
+docker compose up -d --wait
+composer install
+php artisan key:generate
+php artisan migrate --seed
+npm ci
+php artisan dev
+```
+
+Open daarna <http://127.0.0.1:8020/>. De volgende keer zijn `docker compose up -d --wait` en `php artisan dev` genoeg. `composer run dev` doet hetzelfde als `php artisan dev`.
+
+Alle generieke componenten staan lokaal op <http://127.0.0.1:8020/componenten>.
+
+De database draait op poort 5450. Tests gebruiken een eigen database in dezelfde container, zie [Testen](docs/development/testing.md).
 
 ## Begin hier
 
@@ -20,8 +40,6 @@ Verhuurplanning voor bouwmaterieel. Vervangt de planning in Excel en voorkomt da
 | Code schrijven of reviewen | [Conventies](CONVENTIONS.md) |
 
 ## Documentatie als site bekijken
-
-Vereist Node.js 22.
 
 ```powershell
 npm --prefix docs ci

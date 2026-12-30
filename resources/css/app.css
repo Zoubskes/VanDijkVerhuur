@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+
+/* The documentation is a separate site. Its text should not add classes here. */
+@source not '../../docs';
+
+/* Values and meaning are described in DESIGN.md. */
+@theme {
+    --color-*: initial;
+    --color-white: #ffffff;
+    --color-petrol: #0b4a55;
+    --color-deep: #0a2e35;
+    --color-asphalt: #12393f;
+    --color-sky: #4fb0ab;
+    --color-mist: #e4f0ee;
+    --color-mist-hover: #d0e4e1;
+    --color-yellow: #ffc914;
+    --color-yellow-hover: #ffda5c;
+    --color-inspection: #ff9b4a;
+    --color-finished: #c5d3d2;
+    --color-today: #fff3c4;
+    --color-ink: #0c2226;
+    --color-muted: #4a6166;
+    --color-edge: #76898c;
+    --color-hair: #d3dedd;
+
+    --color-success: #0f5f3a;
+    --color-success-surface: #d3f1de;
+    --color-info: #0b4a55;
+    --color-info-surface: #cfe9ea;
+    --color-warning: #7d3a00;
+    --color-warning-surface: #ffe0c2;
+    --color-danger: #a8171b;
+    --color-danger-hover: #860f13;
+    --color-danger-surface: #ffdcd8;
+    --color-danger-field: #fff5f4;
+    --color-neutral: #40565a;
+    --color-neutral-surface: #e5ebea;
+
+    --radius-badge: 8px;
+    --radius-control: 13px;
+    --radius-alert: 16px;
+    --radius-bar: 18px;
+    --radius-panel: 22px;
+    --radius-dialog: 26px;
+    --shadow-bar: 0 8px 30px #0a2e3533;
+
+    /* The smallest text allowed by DESIGN.md. */
+    --text-xs: 13px;
+
+    --animate-highlight: highlight 1s 3;
+
+    @keyframes highlight {
+        50% {
+            box-shadow: 0 0 0 7px var(--color-yellow);
+        }
+    }
+
+    --font-sans: 'Instrument Sans', 'Segoe UI', sans-serif;
+    --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+}
+
+/* Every page uses the same width and side margin. */
+@utility page-width {
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: max(16px, 3vw);
+}
+
+/* Days on which nothing can happen. The pattern also works without seeing colour. */
+@utility hatched {
+    background-image: repeating-linear-gradient(
+        135deg,
+        transparent 0 6px,
+        #cbd9d7 6px 8px
+    );
+}
+
+@layer base {
+    /* Yellow is visible on dark surfaces, the dark ring on light ones. */
+    :focus-visible {
+        outline: 3px solid var(--color-yellow);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 6px var(--color-ink);
+    }
+
+    body {
+        color: var(--color-ink);
+        background: var(--color-white);
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-display);
+        font-weight: 900;
+        line-height: 0.94;
+        text-wrap: balance;
+    }
+
+    h1 {
+        font-size: clamp(46px, 8vw, 104px);
+    }
+
+    h2 {
+        font-size: clamp(32px, 4vw, 48px);
+    }
+
+    h3 {
+        font-size: 25px;
+    }
+}

@@ -19,6 +19,8 @@ Daarna gaat het om snelheid: Henk heeft een klant aan de telefoon. De prijs, of 
 | `mist` | `#e4f0ee` | Rustig vlak achter planbord en kalender |
 | `yellow` | `#ffc914` | Machines, belangrijkste actie, prijs, vandaag, betaalde dag |
 | `inspection` | `#ff9b4a` | Keuringsdag op planbord en kalender |
+| `finished` | `#c5d3d2` | Afgeronde afspraak op het planbord |
+| `today` | `#fff3c4` | Kolom van vandaag op het planbord |
 | `ink` | `#0c2226` | Tekst |
 | `muted` | `#4a6166` | Ondersteunende tekst |
 | `edge` | `#76898c` | Randen van velden |
@@ -37,6 +39,8 @@ Een toon heeft een betekenis en wordt nooit als versiering gebruikt. Er staat al
 | `neutral` | `#40565a` | `#e5ebea` | Gepland, afgezegd |
 
 Gemeten contrast: tekst op wit 16,5, op geel 10,7 en op `sky` 6,4. Wit op `petrol` 9,9 en op de lucht achter de inleiding minstens 5,0. Ondersteunende tekst op `mist` 5,6. De tonen halen minstens 5,9 en veldranden 3,7. De ondergrens is 4,5 voor tekst en 3 voor randen.
+
+`yellow`, `mist` en `danger` hebben een `-hover`-variant. `danger-field` (`#fff5f4`) is de achtergrond van een veld met een fout.
 
 Er is geen donkere weergave in versie 1.
 
