@@ -4,7 +4,7 @@ Verhuurplanning voor bouwmaterieel. Vervangt de planning in Excel en voorkomt da
 
 **Stack:** Laravel, Inertia, React, TypeScript, Tailwind en PostgreSQL.
 
-**Status:** fundament. De basisdocumentatie staat, de applicatie volgt. Zie de [roadmap](docs/product/roadmap.md).
+**Status:** ontwerp. De documentatie en technische analyse staan, design en applicatie volgen. Zie de [roadmap](docs/product/roadmap.md).
 
 ## Begin hier
 
@@ -14,6 +14,8 @@ Verhuurplanning voor bouwmaterieel. Vervangt de planning in Excel en voorkomt da
 | De regels van de verhuur begrijpen | [Bedrijfsregels](docs/product/business-rules.md) |
 | Weten wat een gebruiker kan doen | [Use cases](docs/use-cases/index.md) |
 | Weten hoe ver we zijn | [Roadmap en status](docs/product/roadmap.md) |
+| De lagen en het datamodel begrijpen | [Systeem en lagen](docs/architecture/index.md) |
+| Weten waarom iets zo gekozen is | [Architectuurbesluiten](docs/architecture/decisions/index.md) |
 | Code schrijven of reviewen | [Conventies](CONVENTIONS.md) |
 
 ## Documentatie als site bekijken

@@ -24,6 +24,8 @@ flowchart TD
 | Data | `app/Data/` | Getypeerde gegevens dragen | Gedrag bevatten |
 | Support | `app/Support/` | Kleine hulpmiddelen zonder database, zoals werkdagen | Andere lagen kennen |
 
+Een losse bedrijfsregel zonder database krijgt een eigen class naast de service die hem gebruikt. Zie [Classes en flows](../architecture/application-design.md#regelclasses).
+
 ## Basis
 
 - Begin elk bestand met `declare(strict_types=1);`. Pint bewaakt dit.

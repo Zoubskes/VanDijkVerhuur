@@ -4,15 +4,17 @@ export default withMermaid({
   lang: 'nl-NL',
   title: 'Van Dijk Verhuur',
   description: 'Technische documentatie van de verhuurplanning van Van Dijk Verhuur.',
+  srcExclude: ['architecture/decisions/adr-template.md'],
   vite: {
     // Mermaid imports CommonJS packages that only load in the dev server once Vite has pre-bundled them.
     optimizeDeps: { include: ['mermaid'] },
   },
   themeConfig: {
-    siteTitle: 'Van Dijk Verhuur · Documentatie',
+    siteTitle: 'Van Dijk Verhuur',
     nav: [
       { text: 'Product', link: '/product/vision-and-scope' },
       { text: 'Use cases', link: '/use-cases/' },
+      { text: 'Architectuur', link: '/architecture/' },
       { text: 'Ontwikkelen', link: '/development/workflow' },
     ],
     sidebar: [
@@ -35,6 +37,15 @@ export default withMermaid({
           { text: 'Afspraak afzeggen', link: '/use-cases/cancel-reservation' },
           { text: 'Terugkomst vastleggen', link: '/use-cases/register-return' },
           { text: 'Terreinlijst bekijken', link: '/use-cases/view-yard-list' },
+        ],
+      },
+      {
+        text: 'Architectuur',
+        items: [
+          { text: 'Systeem en lagen', link: '/architecture/' },
+          { text: 'Datamodel', link: '/architecture/data-model' },
+          { text: 'Classes en flows', link: '/architecture/application-design' },
+          { text: 'Besluiten (ADR)', link: '/architecture/decisions/' },
         ],
       },
       {
